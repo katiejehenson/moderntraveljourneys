@@ -1,0 +1,2737 @@
+{
+ "advisor": "Modern Travel Journeys",
+ "date": "2026-11-29",
+ "workflows": [
+  {
+   "id": "123130",
+   "name": "01a. Lead | New Client",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "Trip status changes to Lead | New Client",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 1,
+   "tasks": [
+    [
+     "1680054",
+     "Send planning fee invoice",
+     1,
+     "created"
+    ]
+   ],
+   "autos": [
+    [
+     "698454",
+     "Agency Agreement & Client Profile",
+     "active",
+     "Automation Added",
+     "",
+     "after",
+     1,
+     "email",
+     "Thank you for your time!",
+     "Primary client"
+    ],
+    [
+     "698451",
+     "Tern Access (status = planning)",
+     "active",
+     "Trip Status Changes",
+     "Planning",
+     "after",
+     2,
+     "email",
+     "Next Step: Enter Tern - Trip Central",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "123986",
+   "name": "01b. Lead | Existing Client",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "Trip status changes to Lead | Existing Client",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 1,
+   "tasks": [
+    [
+     "1759071",
+     "Does client have a Tern account? If not activate automation",
+     0,
+     "created"
+    ],
+    [
+     "1680116",
+     "Send planning fee invoice",
+     1,
+     "created"
+    ]
+   ],
+   "autos": [
+    [
+     "702822",
+     "Agency Agreement",
+     "active",
+     "Trip Created",
+     "",
+     "after",
+     1,
+     "email",
+     "Next steps on your trip",
+     "Primary client"
+    ],
+    [
+     "702824",
+     "Tern Access (status = planning) – for existing clients without a Tern account",
+     "inactive",
+     "Trip Status Changes",
+     "Planning",
+     "after",
+     2,
+     "email",
+     "Next Step: Enter Tern - Trip Central",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "129573",
+   "name": "01c. Fee | Charged",
+   "folder": "",
+   "aa": {
+    "on": true,
+    "rule": "Tag added: Fee charged",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 2,
+   "tasks": [],
+   "autos": [
+    [
+     "733131",
+     "Fee Paid",
+     "active",
+     "Automation Added",
+     "",
+     "immediately",
+     0,
+     "email",
+     "I have received your payment!",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "119382",
+   "name": "All Trips | Planning",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "Trip status changes to Planning",
+    "type": "All trips"
+   },
+   "desc": "Designed for planning stages.",
+   "applied_stage": 2,
+   "tasks": [
+    [
+     "1630487",
+     "Add trip specific tasks",
+     2,
+     "created"
+    ],
+    [
+     "1630481",
+     "Supplier quote / proposal received?",
+     3,
+     "created"
+    ],
+    [
+     "1630486",
+     "Confirm booking & pay deposit",
+     5,
+     "created"
+    ],
+    [
+     "2002092",
+     "Move trip to Booked + Add trip tag for workflows",
+     7,
+     "created"
+    ]
+   ],
+   "autos": [
+    [
+     "679812",
+     "Proposal Approved (sends if client clicks approve itinerary button)",
+     "active",
+     "Client Approves Trip",
+     "",
+     "immediately",
+     0,
+     "email",
+     "Let’s get you booked!",
+     "Person who triggered event"
+    ],
+    [
+     "732607",
+     "Visa + Health Reminder (status = Planning)",
+     "active",
+     "Trip Status Changes",
+     "Planning",
+     "after",
+     4,
+     "email",
+     "Preparing for Your Journey: Entry & Travel Requirements",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "127713",
+   "name": "All Trips | Booked",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "No Auto-Apply rule set",
+    "type": ""
+   },
+   "desc": "",
+   "applied_stage": 4,
+   "tasks": [
+    [
+     "2437003",
+     "Request client booked flight details",
+     75,
+     "start"
+    ],
+    [
+     "1725186",
+     "Client feedback?",
+     7,
+     "end"
+    ],
+    [
+     "1757701",
+     "Supplier Comms: client feedback",
+     10,
+     "end"
+    ],
+    [
+     "1757703",
+     "Send client note or gift",
+     12,
+     "end"
+    ]
+   ],
+   "autos": [
+    [
+     "732604",
+     "Agent: Visa Requirements",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     70,
+     "ai",
+     "Review AI assist visa email",
+     ""
+    ],
+    [
+     "722710",
+     "15-day Prior – Client Trip Review (pending calendar link)",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     20,
+     "email",
+     "Trip Recap: Your travel documents & wrap-up information",
+     "Primary client"
+    ],
+    [
+     "722813",
+     "Safe Travels Flight Check-in reminder",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     2,
+     "email",
+     "Safe Travels",
+     "All traveling clients"
+    ],
+    [
+     "722816",
+     "Agent: Welcome Home Note",
+     "active",
+     "Trip Ends",
+     "",
+     "after",
+     2,
+     "ai",
+     "Review welcome home email",
+     ""
+    ],
+    [
+     "722940",
+     "6-Month Post Follow-up Travel wish list",
+     "active",
+     "Trip Ends",
+     "",
+     "after",
+     180,
+     "email",
+     "It’s been a while",
+     "Primary client"
+    ],
+    [
+     "1084873",
+     "Final payment Travel Insurance automation",
+     "active",
+     "Final Payment Due",
+     "",
+     "before",
+     14,
+     "task",
+     "Travel Insurance: final payment due in 14 days – activate insurance reminder if no policy purchased",
+     ""
+    ],
+    [
+     "1084896",
+     "Insurance prompt before final payment",
+     "inactive",
+     "Final Payment Due",
+     "",
+     "before",
+     8,
+     "email",
+     "Last call for travel insurance!",
+     "Primary client"
+    ],
+    [
+     "1084748",
+     "Travel Insurance Booked touchpoint",
+     "active",
+     "Trip Status Changes",
+     "Booked",
+     "immediately",
+     0,
+     "email",
+     "Let’s talk about travel insurance",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "119383",
+   "name": "FIT | Booked",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "Tag added: FIT",
+    "type": "All trips"
+   },
+   "desc": "Automations from 90 days before travel through post-travel.",
+   "applied_stage": 4,
+   "tasks": [
+    [
+     "1630488",
+     "Add trip specific tasks as needed",
+     7,
+     "created"
+    ],
+    [
+     "1630490",
+     "FIT | Request final paperwork from suppliers",
+     35,
+     "start"
+    ]
+   ],
+   "autos": [
+    [
+     "679818",
+     "90-Day Check-in (review)",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     90,
+     "email",
+     "Just 90 days until departure!",
+     "Primary client"
+    ],
+    [
+     "679819",
+     "45-Day Check-In & Profile Refresh",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     45,
+     "email",
+     "Passport, Membership Numbers & TSA Information Reminder",
+     "All traveling clients"
+    ],
+    [
+     "1084808",
+     "FIT Bon Voyage",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     5,
+     "email",
+     "Bon Voyage!",
+     "All traveling clients"
+    ],
+    [
+     "679816",
+     "Arrival Day Check-In",
+     "active",
+     "Trip Starts",
+     "",
+     "after",
+     2,
+     "email",
+     "Just checking in!",
+     "Primary client"
+    ],
+    [
+     "679817",
+     "Welcome Home email (survey decision pending)",
+     "inactive",
+     "Trip Ends",
+     "",
+     "after",
+     2,
+     "email",
+     "Welcome home - How was your trip?",
+     "(not set)"
+    ],
+    [
+     "1084874",
+     "Insurance prompt before final payment",
+     "inactive",
+     "Final Payment Due",
+     "",
+     "before",
+     14,
+     "email",
+     "Last call for travel insurance!",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "119397",
+   "name": "Payment Reminders",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "Trip status changes to Booked",
+    "type": "All trips"
+   },
+   "desc": "Payment reminders 10 days and 1 day before a payment is due, a past-due notice, plus status updates at trip start/end.",
+   "applied_stage": 4,
+   "tasks": [
+    [
+     "2002075",
+     "Commission received?",
+     30,
+     "end"
+    ]
+   ],
+   "autos": [
+    [
+     "679891",
+     "Thank you for authorizing",
+     "active",
+     "Client Authorizes Payments",
+     "",
+     "immediately",
+     0,
+     "email",
+     "Thank you for your payment!",
+     "Person who triggered event"
+    ],
+    [
+     "679893",
+     "Payment reminder 10-day",
+     "active",
+     "Payment Due",
+     "",
+     "before",
+     10,
+     "email",
+     "Friendly Reminder: Upcoming payment due",
+     "Primary client"
+    ],
+    [
+     "679892",
+     "Payment Due Reminder 1 day",
+     "active",
+     "Payment Due",
+     "",
+     "before",
+     1,
+     "email",
+     "Your Payment is Due",
+     "Primary client"
+    ],
+    [
+     "679889",
+     "Your payment is now past due",
+     "inactive",
+     "Payment Due",
+     "",
+     "after",
+     1,
+     "email",
+     "Your payment is past due ‼️",
+     "Primary client"
+    ],
+    [
+     "702923",
+     "Travel Insurance",
+     "active",
+     "Trip Status Changes",
+     "Booked",
+     "immediately",
+     0,
+     "email",
+     "Let’s talk about travel insurance",
+     "Primary client"
+    ],
+    [
+     "702911",
+     "Trip Status = Traveling",
+     "active",
+     "Trip Starts",
+     "",
+     "after",
+     0,
+     "update",
+     "Traveling",
+     ""
+    ],
+    [
+     "702913",
+     "Trip Status = Traveled",
+     "active",
+     "Trip Ends",
+     "",
+     "after",
+     0,
+     "update",
+     "Traveled",
+     ""
+    ],
+    [
+     "722952",
+     "Trip Status Archived",
+     "inactive",
+     "Trip Ends",
+     "",
+     "after",
+     60,
+     "update",
+     "Archived",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "151777",
+   "name": "PREM/LUX Cruise BOOKED Workflow MC",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "Tag added: Premium/Lux Cruise",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 4,
+   "tasks": [
+    [
+     "1996111",
+     "01. Prem: Send client deposit paid email",
+     0,
+     "created"
+    ],
+    [
+     "1996102",
+     "02. Cruise Supplier Comms: dietary/medical/mobility or special occasions?",
+     1,
+     "created"
+    ],
+    [
+     "1996096",
+     "03. Prem Cruise: Confirm transfers, amenities on reservations",
+     35,
+     "start"
+    ],
+    [
+     "1996112",
+     "04. Prem: Send Final Payment Email (when paid in full)",
+     null,
+     "none"
+    ]
+   ],
+   "autos": [
+    [
+     "845088",
+     "Prem Cruise: 180 Days Pre-Cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     180,
+     "email",
+     "It's time to start preparing for your voyage",
+     "All full-access clients"
+    ],
+    [
+     "845066",
+     "Prem Cruise: 60 days pre-cruise (update passenger info on cruise portal)",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     60,
+     "email",
+     "Your Voyage: 60 Days and Counting...",
+     "All full-access clients"
+    ],
+    [
+     "845071",
+     "Prem Cruise: 30 days pre-cruise (review cruise portal)",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     30,
+     "email",
+     "Your Voyage: 30 Days and Counting...",
+     "All full-access clients"
+    ],
+    [
+     "1087767",
+     "Prem: 5 days pre-cruise prep",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     5,
+     "email",
+     "Bon Voyage!",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "151743",
+   "name": "RIVER Cruise BOOKED Workflow",
+   "folder": "",
+   "aa": {
+    "on": false,
+    "rule": "Tag added: River Cruise",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 4,
+   "tasks": [
+    [
+     "1995780",
+     "01. River: Send deposit paid email",
+     0,
+     "created"
+    ],
+    [
+     "1995770",
+     "02. River Supplier Comms: medical/mobility/dietary + special occasions",
+     1,
+     "created"
+    ],
+    [
+     "1995766",
+     "03. River: Confirm transfers, amenities on reservations",
+     40,
+     "start"
+    ],
+    [
+     "1995781",
+     "04. River: Send Final Payment Email (when paid in full)",
+     null,
+     "none"
+    ]
+   ],
+   "autos": [
+    [
+     "844876",
+     "River: 180 Days Pre-Cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     180,
+     "email",
+     "It's time to start preparing for your river cruise!",
+     "Primary client"
+    ],
+    [
+     "844879",
+     "River: 60 days pre-cruise (update passenger info on cruise portal)",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     60,
+     "email",
+     "Your River Cruise: 60 days and counting...",
+     "All full-access clients"
+    ],
+    [
+     "844885",
+     "River: 30 days pre-cruise (review cruise portal)",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     30,
+     "email",
+     "Your river cruise: 30 days and counting…",
+     "All full-access clients"
+    ],
+    [
+     "844884",
+     "River: 5 days pre-cruise prep",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     5,
+     "email",
+     "Bon Voyage!",
+     "All traveling clients"
+    ]
+   ]
+  },
+  {
+   "id": "129458",
+   "name": "PREM/LUX Cruise BOOKED Workflow MC",
+   "folder": "Cruise",
+   "aa": {
+    "on": false,
+    "rule": "Tag added: Premium/Lux Cruise",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 4,
+   "tasks": [
+    [
+     "1757611",
+     "CRUISE 01. Send deposit paid email",
+     0,
+     "created"
+    ],
+    [
+     "1757612",
+     "00. Move trip to Booked status if you haven't already",
+     0,
+     "created"
+    ],
+    [
+     "1757613",
+     "00. Double check your automations (inactive/active and due dates)",
+     0,
+     "created"
+    ],
+    [
+     "1757615",
+     "CRUISE 02. Edit and activate Initial Insurance Quote automation",
+     0,
+     "created"
+    ],
+    [
+     "1757616",
+     "CRUISE 00. Edit and activate Online Check-In Reminder",
+     0,
+     "created"
+    ],
+    [
+     "1757609",
+     "CRUISE 03. Medical or dietary needs noted with the cruise line?",
+     1,
+     "created"
+    ],
+    [
+     "1757610",
+     "CRUISE 04. Special occasions noted with the cruise line?",
+     1,
+     "created"
+    ],
+    [
+     "1757619",
+     "CRUISE 05. (Optional) Update Bon Voyage automation with destination-specific email",
+     1,
+     "created"
+    ],
+    [
+     "1757614",
+     "CRUISE 07. Edit and activate Insurance before Final Payment automation",
+     135,
+     "start"
+    ],
+    [
+     "1757606",
+     "CRUISE 00. If visa/ETIAS required, edit and activate Visas automation",
+     72,
+     "start"
+    ],
+    [
+     "1757607",
+     "CRUISE 00. If you need to confirm transfers, activate Flight Request automation",
+     72,
+     "start"
+    ],
+    [
+     "1757603",
+     "CRUISE 08. Double-check all amenities show on the reservation",
+     35,
+     "start"
+    ],
+    [
+     "1757618",
+     "CRUISE 09. Edit and activate Final Documents automation",
+     35,
+     "start"
+    ],
+    [
+     "1757608",
+     "CRUISE 10. Add post-trip follow-up workflow",
+     7,
+     "end"
+    ],
+    [
+     "1757604",
+     "CRUISE 11. Send gift",
+     14,
+     "end"
+    ],
+    [
+     "1757605",
+     "CRUISE 12. Did commission come in?",
+     45,
+     "end"
+    ],
+    [
+     "1757617",
+     "CRUISE 06. Send Final Payment email (when paid in full)",
+     null,
+     "none"
+    ]
+   ],
+   "autos": [
+    [
+     "732525",
+     "CRUISE 00. Initial Insurance Quote",
+     "inactive",
+     "Automation Added",
+     "",
+     "after",
+     2,
+     "email",
+     "Protect your cruise investment",
+     "Primary client"
+    ],
+    [
+     "732515",
+     "PREM/LUX 01. 180 Days Pre-Cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     180,
+     "email",
+     "It's time to start preparing for your voyage",
+     "All full-access clients"
+    ],
+    [
+     "732513",
+     "CRUISE 02. Insurance prompt before final",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     130,
+     "email",
+     "Important Information About Your Cruise (Travel Protection)",
+     "Primary client"
+    ],
+    [
+     "732514",
+     "PREM/LUX 03. Communication before your trip",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     80,
+     "email",
+     "Staying Connected Onboard",
+     "All full-access clients"
+    ],
+    [
+     "732527",
+     "CRUISE 00. Flight Info Request (booked on own)",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     70,
+     "email",
+     "Important Information Needed For Your Upcoming Cruise",
+     "Primary client"
+    ],
+    [
+     "732526",
+     "CRUISE 00. Are any visas or ETIAS required?",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     65,
+     "email",
+     "Important: Visa Requirements for Your Upcoming Cruise",
+     "Primary client"
+    ],
+    [
+     "732516",
+     "PREM/LUX 04. 60 days pre-cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     60,
+     "email",
+     "Your Voyage: 60 Days and Counting...",
+     "All full-access clients"
+    ],
+    [
+     "732517",
+     "PREM/LUX 05. Money Matters: Cruise Edition",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     45,
+     "email",
+     "Money tips for your upcoming voyage",
+     "All full-access clients"
+    ],
+    [
+     "732518",
+     "PREM/LUX 06. Final Documents and Itinerary Link",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     33,
+     "email",
+     "Special Delivery! Your Travel Documents Are Ready",
+     "All full-access clients"
+    ],
+    [
+     "732519",
+     "PREM/LUX 07. 30 days pre-cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     30,
+     "email",
+     "Your Voyage: 30 Days and Counting...",
+     "All full-access clients"
+    ],
+    [
+     "732520",
+     "PREM/LUX 08. What NOT to Bring on a Cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     25,
+     "email",
+     "What NOT to Pack for Your Upcoming Voyage",
+     "All full-access clients"
+    ],
+    [
+     "732521",
+     "PREM/LUX 09. On board booking prompt",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     14,
+     "email",
+     "Why should you book your next cruise while on board?",
+     "All full-access clients"
+    ],
+    [
+     "732522",
+     "PREM/LUX 10. Bon voyage: Cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     5,
+     "email",
+     "Bon Voyage!",
+     "All full-access clients"
+    ],
+    [
+     "732523",
+     "PREM/LUX 00. Check In Reminder",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     null,
+     "email",
+     "Online Check In For Your Upcoming Voyage",
+     "Primary client"
+    ],
+    [
+     "732524",
+     "PREM/LUX 11. Welcome Home",
+     "active",
+     "Trip Ends",
+     "",
+     "after",
+     3,
+     "email",
+     "Reflecting on Your Cruise - Your Feedback Matters",
+     "Primary client"
+    ]
+   ]
+  },
+  {
+   "id": "129459",
+   "name": "RIVER Cruise BOOKED Workflow MC",
+   "folder": "Cruise",
+   "aa": {
+    "on": false,
+    "rule": "Tag added: River Cruise",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 4,
+   "tasks": [
+    [
+     "1757637",
+     "00. Move trip to Booked status if you haven't already",
+     0,
+     "created"
+    ],
+    [
+     "1757632",
+     "00. Double check your automations (inactive/active and due dates)",
+     0,
+     "created"
+    ],
+    [
+     "1757634",
+     "02. Cruise: Edit and activate Initial Insurance Quote automation",
+     0,
+     "created"
+    ],
+    [
+     "1757630",
+     "01. Cruise: Send deposit paid email",
+     0,
+     "created"
+    ],
+    [
+     "1757639",
+     "CRUISE 05. (Optional) Update Bon Voyage automation with destination-specific email",
+     1,
+     "created"
+    ],
+    [
+     "1757629",
+     "CRUISE 04. Special occasions noted with the cruise line?",
+     1,
+     "created"
+    ],
+    [
+     "1757628",
+     "03. Cruise: Supplier comms about client",
+     1,
+     "created"
+    ],
+    [
+     "1757633",
+     "CRUISE 07. Edit and activate Insurance before Final Payment automation",
+     135,
+     "start"
+    ],
+    [
+     "1757623",
+     "CRUISE 00. If visa/ETIAS required, edit and activate Visas automation",
+     72,
+     "start"
+    ],
+    [
+     "1757624",
+     "CRUISE 00. If you need to confirm transfers, activate Flight Request automation",
+     72,
+     "start"
+    ],
+    [
+     "1757636",
+     "CRUISE 09. Edit and activate Final Documents automation",
+     35,
+     "start"
+    ],
+    [
+     "1757625",
+     "CRUISE 08. Double-check all amenities show on the reservation",
+     35,
+     "start"
+    ],
+    [
+     "1757635",
+     "CRUISE 10. Add post-trip follow-up workflow",
+     7,
+     "end"
+    ],
+    [
+     "1757626",
+     "CRUISE 11. Send gift",
+     14,
+     "end"
+    ],
+    [
+     "1757627",
+     "CRUISE 12. Did commission come in?",
+     45,
+     "end"
+    ],
+    [
+     "1757631",
+     "CRUISE 06. Send Final Payment email (when paid in full)",
+     null,
+     "none"
+    ]
+   ],
+   "autos": [
+    [
+     "732539",
+     "CRUISE 00. Initial Insurance Quote",
+     "inactive",
+     "Automation Added",
+     "",
+     "after",
+     2,
+     "email",
+     "Protect your cruise investment",
+     "Primary client"
+    ],
+    [
+     "732532",
+     "RIVER 01. 180 Days Pre-Cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     180,
+     "email",
+     "It's time to start preparing for your river cruise!",
+     "All full-access clients"
+    ],
+    [
+     "732528",
+     "CRUISE 02. Insurance prompt before final",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     130,
+     "email",
+     "Important Information About Your Cruise (Travel Protection)",
+     "Primary client"
+    ],
+    [
+     "732533",
+     "RIVER 03. Communication before your trip",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     80,
+     "email",
+     "Staying Connected Onboard",
+     "All full-access clients"
+    ],
+    [
+     "732540",
+     "CRUISE 00. Flight Info Request (booked on own)",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     70,
+     "email",
+     "Important Information Needed For Your Upcoming Cruise",
+     "Primary client"
+    ],
+    [
+     "732541",
+     "CRUISE 00. Are any visas or ETIAS required?",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     65,
+     "email",
+     "Important: Visa Requirements for Your Upcoming Cruise",
+     "Primary client"
+    ],
+    [
+     "732535",
+     "RIVER 04. 60 days pre-cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     60,
+     "email",
+     "Your River Cruise: 60 days and counting...",
+     "All full-access clients"
+    ],
+    [
+     "732529",
+     "RIVER 05. Money Matters: Cruise Edition",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     45,
+     "email",
+     "Money tips for your river cruise",
+     "All full-access clients"
+    ],
+    [
+     "732531",
+     "CRUISE 06. Final Documents and Itinerary Link",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     33,
+     "email",
+     "Special Delivery! Your Travel Documents Are Ready",
+     "All full-access clients"
+    ],
+    [
+     "732536",
+     "RIVER 07. 30 days pre-cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     30,
+     "email",
+     "Your river cruise: 30 days and counting…",
+     "All full-access clients"
+    ],
+    [
+     "732530",
+     "RIVER 09. On board booking prompt",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     14,
+     "email",
+     "Why should you book your next cruise while on board?",
+     "All full-access clients"
+    ],
+    [
+     "732534",
+     "RIVER 10. Bon voyage: Cruise",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     5,
+     "email",
+     "Bon Voyage!",
+     "All full-access clients"
+    ],
+    [
+     "732538",
+     "RIVER 08. Check In Reminder",
+     "inactive",
+     "Trip Starts",
+     "",
+     "before",
+     null,
+     "email",
+     "Online Check In For Your Upcoming River Cruise",
+     "Primary client"
+    ],
+    [
+     "732537",
+     "RIVER 11. Welcome Home (cruise)",
+     "active",
+     "Trip Ends",
+     "",
+     "after",
+     3,
+     "email",
+     "Reflecting on Your Cruise - Your Feedback Matters",
+     "Primary client"
+    ]
+   ]
+  }
+ ],
+ "templates": [
+  {
+   "id": "753201",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "01. INITIAL OUTREACH EMAIL SEND CLIENT INQUIRY FORM",
+   "subject": "Let’s start planning ✈️",
+   "purpose": "Reply to a new inquiry and send the Client Inquiry Form",
+   "stage": "lead",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753202",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "02. INITIAL OUTREACH FOLLOW UP",
+   "subject": "Are you still interested in travel assistance?",
+   "purpose": "Follow up if the inquiry form isn't returned",
+   "stage": "lead",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753203",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "03. INQUIRY RECEIVED, SCHEDULE INTAKE CALL",
+   "subject": "Let’s chat about your trip!",
+   "purpose": "Thank them for the inquiry and invite them to book an intake call",
+   "stage": "lead",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "753208",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "04. SCHEDULE INTAKE CALL FOLLOW UP",
+   "subject": "I can’t wait to discuss your travel plans 🌍",
+   "purpose": "Nudge to book the intake call",
+   "stage": "lead",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "753217",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "05. RECAP OF INTAKE CALL",
+   "subject": "Thank you for your time!",
+   "purpose": "Recap of the intake call with next steps",
+   "stage": "lead",
+   "sent": "Sent manually (an Automation uses the same subject for the agency agreement email)",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753232",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "12. PROPOSAL CONFIRMED, NEW CLIENT",
+   "subject": "Let’s get you booked!",
+   "purpose": "Proposal approved – booking next steps (new client)",
+   "stage": "planning",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753233",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "13. PROPOSAL CONFIRMED, REPEAT CLIENT",
+   "subject": "Let’s get you booked!",
+   "purpose": "Proposal approved – booking next steps (repeat client)",
+   "stage": "planning",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753297",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "Existing Client | Service Fee payment confirmation",
+   "subject": "I have received your payment!",
+   "purpose": "Confirms the service fee was received (existing client)",
+   "stage": "lead",
+   "sent": "Matches an email in: 01c. Fee | Charged",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "753299",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "07. SEND CLIENT PROPOSAL",
+   "subject": "Your proposal is ready for review",
+   "purpose": "Send the first proposal for review",
+   "stage": "planning",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753303",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "08. PROPOSAL FOLLOW UP #1",
+   "subject": "Following up on your trip proposal",
+   "purpose": "First proposal follow-up",
+   "stage": "planning",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "753311",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "09. PROPOSAL FOLLOW UP #2",
+   "subject": "Touching base on your travel quote",
+   "purpose": "Second proposal follow-up (second version)",
+   "stage": "planning",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753312",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "10. PROPOSAL FOLLOW UP #3, CLOSE FILE",
+   "subject": "We hope to work with you next time!",
+   "purpose": "Final follow-up and close the file",
+   "stage": "planning",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753313",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "11. SEND UPDATED PROPOSAL",
+   "subject": "Your updated proposal is ready!",
+   "purpose": "Send a revised proposal",
+   "stage": "planning",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753336",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "14. SEND CLIENT TRIP INVOICE (Don't bother updating)",
+   "subject": "Your invoice is ready!",
+   "purpose": "Invoice ready to review and authorize",
+   "stage": "booked",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753337",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "15. BOOKING CONFIRMATION",
+   "subject": "CONGRATULATIONS! Your trip is BOOKED ✈️",
+   "purpose": "Booking confirmation",
+   "stage": "booked",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "753402",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "16. 90-DAY TOUCHPOINT, SEND ITINERARY REQUESTS FORM",
+   "subject": "Just 90 days until departure!",
+   "purpose": "90-day check-in with itinerary requests form",
+   "stage": "pretrip",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753403",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "17. UPCOMING TRIP WANDERLUST EMAIL",
+   "subject": "Here’s a little dose of wanderlust, just for you!",
+   "purpose": "Pre-trip inspiration email",
+   "stage": "pretrip",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753404",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "18. FINAL BALANCE REMINDER (don't update – moved graphic to payment reminder workflow)",
+   "subject": "Your final balance is coming due!",
+   "purpose": "Final balance coming due",
+   "stage": "booked",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753405",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "19. LATE PAYMENT NOTICE",
+   "subject": "Your payment is past due ‼️",
+   "purpose": "Past-due payment notice",
+   "stage": "booked",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753406",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "Payment Received",
+   "subject": "Thank you for your payment!",
+   "purpose": "Thanks the client for authorizing a payment",
+   "stage": "booked",
+   "sent": "Matches an email in: Payment Reminders",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "753407",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "21. 45-DAY TOUCHPOINT, SEND PROFILE UPDATE FORM",
+   "subject": "Passport, Membership Numbers & TSA Information Reminder",
+   "purpose": "45-day profile and passport update",
+   "stage": "pretrip",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753410",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "22. PRE-TRAVEL DOCUMENTS & WRAP-UP",
+   "subject": "Bon Voyage! Your travel documents & wrap-up information",
+   "purpose": "Final documents and wrap-up",
+   "stage": "pretrip",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "753452",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "23. 24-HOURS FLIGHT CHECK-IN REMINDER",
+   "subject": "It’s time to check-in 🛫",
+   "purpose": "Flight check-in reminder (24 hours out)",
+   "stage": "pretrip",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753501",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "24. ARRIVAL DAY CHECK-IN",
+   "subject": "Just checking in!",
+   "purpose": "Arrival-day check-in",
+   "stage": "traveling",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753503",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "25. WELCOME HOME EMAIL, SEND WELCOME HOME SURVEY",
+   "subject": "Welcome home 🏠 How was your trip?",
+   "purpose": "Welcome home with survey",
+   "stage": "traveled",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753526",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "26. 6-MONTH POST-TRAVEL TOUCHPOINT, SEND TRAVEL WISH LIST FORM",
+   "subject": "It’s been a while 👋",
+   "purpose": "6-month wish-list touchpoint",
+   "stage": "traveled",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753528",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "27. CANCELLATION REQUEST, SEND CANCELLATION REQUEST FORM",
+   "subject": "Submit your travel cancellation request",
+   "purpose": "Cancellation request with form",
+   "stage": "cancelled",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753538",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "28. ITINERARY CHANGE REQUEST, SEND ITINERARY CHANGE REQUEST FORM",
+   "subject": "Submit your travel itinerary change request",
+   "purpose": "Itinerary change request with form",
+   "stage": "asneeded",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753543",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "29. CANCELLATION CONFIRMATION",
+   "subject": "Your trip cancellation has been processed",
+   "purpose": "Cancellation processed",
+   "stage": "cancelled",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753556",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "30. ITINERARY CHANGE CONFIRMATION",
+   "subject": "Your itinerary has been updated",
+   "purpose": "Itinerary change confirmed",
+   "stage": "asneeded",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753560",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "31. REFERRAL “THANK YOU”",
+   "subject": "Thank you for spreading the word!",
+   "purpose": "Thank a client for a referral",
+   "stage": "rel",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753561",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "32. PASSPORT EXPIRATION NOTICE",
+   "subject": "It looks like your passport is approaching expiration",
+   "purpose": "Passport expiring soon",
+   "stage": "rel",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "753563",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "33. FLIGHT CHANGE NOTIFICATION",
+   "subject": "Your flight details have changed",
+   "purpose": "Flight change notice with authorization form",
+   "stage": "asneeded",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753564",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "34. FLIGHT DETAILS NEEDED, SEND FLIGHT DETAILS REQUEST FORM",
+   "subject": "Your flight details are needed to finalize your travel plans",
+   "purpose": "Request flight details",
+   "stage": "pretrip",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "753566",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "35. BIRTHDAY EMAIL",
+   "subject": "Another year... Another adventure! Happy Birthday 🎉",
+   "purpose": "Birthday greeting",
+   "stage": "rel",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753567",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "36. ANNIVERSARY EMAIL",
+   "subject": "Happy Anniversary 🎉",
+   "purpose": "Anniversary greeting",
+   "stage": "rel",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753578",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "37. UPCOMING “OUT OF OFFICE” NOTICE",
+   "subject": "Upcoming Out Of Office Notice",
+   "purpose": "Heads-up about upcoming time out of office",
+   "stage": "asneeded",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "753579",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "38. “OUT OF OFFICE” NOTICE",
+   "subject": "AUTO-RESPONSE: Out Of Office",
+   "purpose": "Out-of-office auto-response",
+   "stage": "asneeded",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": "form,scheduler"
+  },
+  {
+   "id": "753600",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "39. APPRECIATION EMAIL FOR POSITIVE REVIEW",
+   "subject": "Thank you for your kind words!",
+   "purpose": "Thank-you for a positive review",
+   "stage": "traveled",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753614",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "40. BAD REVIEW RESPONSE",
+   "subject": "Thank you for your feedback",
+   "purpose": "Response to critical feedback",
+   "stage": "traveled",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753615",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "41. TRAVEL INSURANCE TOUCHPOINT",
+   "subject": "Let’s talk about travel insurance",
+   "purpose": "Travel insurance introduction",
+   "stage": "booked",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753643",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "42. TRAVEL INSURANCE FOLLOW UP #1",
+   "subject": "Don’t forget to protect your trip!",
+   "purpose": "Travel insurance follow-up",
+   "stage": "booked",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "753645",
+   "folder": "Tique",
+   "fc": "T",
+   "name": "43. FINAL TRAVEL INSURANCE FOLLOW UP",
+   "subject": "Last call for travel insurance!",
+   "purpose": "Last call for travel insurance",
+   "stage": "booked",
+   "sent": "Earlier version – kept for reference",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7242118",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "Tern Access",
+   "subject": "Next Step: Enter Tern - Trip Central",
+   "purpose": "How to create a Tern account to see the itinerary",
+   "stage": "planning",
+   "sent": "Matches an email in: 01a. Lead | New Client; 01b. Lead | Existing Client",
+   "matched": true,
+   "links": "tern-app"
+  },
+  {
+   "id": "7242489",
+   "folder": "NEW / Agreement emails",
+   "fc": "NA",
+   "name": "Agency Agreement Email | New Client",
+   "subject": "Thank you for your time!",
+   "purpose": "Agency agreement and client profile request (new client)",
+   "stage": "lead",
+   "sent": "Matches an email in: 01a. Lead | New Client",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7242626",
+   "folder": "NEW / Agreement emails",
+   "fc": "NA",
+   "name": "Agency Agreement Email | Existing Client",
+   "subject": "Next steps on your trip",
+   "purpose": "Agency agreement for a returning client",
+   "stage": "lead",
+   "sent": "Matches an email in: 01b. Lead | Existing Client",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7242629",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "New Client | Service Fee payment confirmation (+Tern access)",
+   "subject": "I have received your payment!",
+   "purpose": "Fee received, plus Tern account set-up (new client)",
+   "stage": "lead",
+   "sent": "Matches an email in: 01c. Fee | Charged",
+   "matched": true,
+   "links": "tern-app"
+  },
+  {
+   "id": "7253145",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "01. Initial Outreach Email Send Client Inquiry Form (copy to email client)",
+   "subject": "Let’s start planning",
+   "purpose": "Reply to a new inquiry and send the Client Inquiry Form",
+   "stage": "lead",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7253169",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "02. Initial Outreach Follow Up (copy to email client)",
+   "subject": "Are you still interested in travel assistance?",
+   "purpose": "Follow up if the inquiry form isn't returned",
+   "stage": "lead",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7253170",
+   "folder": "NEW / Archive",
+   "fc": "NX",
+   "name": "03. Inquiry Received, Schedule Intake Call",
+   "subject": "Let’s chat about your trip!",
+   "purpose": "Thank them for the inquiry and invite them to book an intake call",
+   "stage": "lead",
+   "sent": "Archived",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "7253202",
+   "folder": "NEW / Archive",
+   "fc": "NX",
+   "name": "04. Schedule Intake Call Follow Up",
+   "subject": "I can’t wait to discuss your travel plans 🌍",
+   "purpose": "Nudge to book the intake call",
+   "stage": "lead",
+   "sent": "Archived",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "7253239",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "07. Send Client Proposal",
+   "subject": "Your proposal is ready for review",
+   "purpose": "Send the first proposal for review",
+   "stage": "planning",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "scheduler,other"
+  },
+  {
+   "id": "7254909",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "08. Proposal Follow Up #1",
+   "subject": "Following up on your trip proposal",
+   "purpose": "First proposal follow-up",
+   "stage": "planning",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "7254914",
+   "folder": "NEW / Archive",
+   "fc": "NX",
+   "name": "09. Proposal Follow Up #2",
+   "subject": "Touching base on your travel quote",
+   "purpose": "Second proposal follow-up (second version)",
+   "stage": "planning",
+   "sent": "Archived",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7254915",
+   "folder": "NEW / Archive",
+   "fc": "NX",
+   "name": "10. Proposal Follow Up #3, Close File",
+   "subject": "We hope to work with you next time!",
+   "purpose": "Final follow-up and close the file",
+   "stage": "planning",
+   "sent": "Archived",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7255237",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "11. Send Updated Proposal",
+   "subject": "Your updated proposal is ready!",
+   "purpose": "Send a revised proposal",
+   "stage": "planning",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "7255239",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "12. Proposal Confirmed, New Client",
+   "subject": "Let’s get you booked!",
+   "purpose": "Proposal approved – booking next steps (new client)",
+   "stage": "planning",
+   "sent": "Matches an email in: All Trips | Planning",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7275948",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "13. Proposal Confirmed, Repeat Client",
+   "subject": "Let’s get you booked!",
+   "purpose": "Proposal approved – booking next steps (repeat client)",
+   "stage": "planning",
+   "sent": "Sent manually (the Workflow version is the new-client email)",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "7275949",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "15. Booking Confirmation FIT",
+   "subject": "CONGRATULATIONS! Your trip is BOOKED ✈️",
+   "purpose": "Booking confirmation",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "7275994",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "16. 90-Day Touchpoint, Send Itinerary Requests Form",
+   "subject": "Just 90 days until departure!",
+   "purpose": "90-day check-in with itinerary requests form",
+   "stage": "pretrip",
+   "sent": "Matches an email in: FIT | Booked",
+   "matched": true,
+   "links": "form"
+  },
+  {
+   "id": "7276309",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "17. Upcoming Trip Wanderlust Email",
+   "subject": "Here’s a little dose of wanderlust, just for you!",
+   "purpose": "Pre-trip inspiration email",
+   "stage": "pretrip",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7276334",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "19. Late Payment Notice",
+   "subject": "Your payment is past due ‼️",
+   "purpose": "Past-due payment notice",
+   "stage": "booked",
+   "sent": "Matches an email in: Payment Reminders",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7276466",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "21. 45-Day Touchpoint, Send Profile Update Form",
+   "subject": "Passport, Membership Numbers & TSA Information Reminder",
+   "purpose": "45-day profile and passport update",
+   "stage": "pretrip",
+   "sent": "Matches an email in: FIT | Booked",
+   "matched": true,
+   "links": "form"
+  },
+  {
+   "id": "7276468",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "22. Pre-Travel Documents & Wrap-Up",
+   "subject": "Bon Voyage! Your travel documents & wrap-up information",
+   "purpose": "Final documents and wrap-up",
+   "stage": "pretrip",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7276469",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "23. 24-Hours Flight Check-In Reminder",
+   "subject": "It’s time to check-in 🛫",
+   "purpose": "Flight check-in reminder (24 hours out)",
+   "stage": "pretrip",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7276470",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "24. Arrival Day Check-in",
+   "subject": "Just checking in!",
+   "purpose": "Arrival-day check-in",
+   "stage": "traveling",
+   "sent": "Matches an email in: FIT | Booked",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7307108",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "25. Welcome Home Email, Send Welcome Home Survey",
+   "subject": "Welcome home 🏠 How was your trip?",
+   "purpose": "Welcome home with survey",
+   "stage": "traveled",
+   "sent": "Matches an email in: FIT | Booked",
+   "matched": true,
+   "links": "form"
+  },
+  {
+   "id": "7307110",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "26. 6-Month Post-Travel Touchpoint, Send Travel Wish List Form",
+   "subject": "It’s been a while 👋",
+   "purpose": "6-month wish-list touchpoint",
+   "stage": "traveled",
+   "sent": "Matches an email in: All Trips | Booked",
+   "matched": true,
+   "links": "form"
+  },
+  {
+   "id": "7307121",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "27. Cancellation Request, Send Cancellation Request Form",
+   "subject": "Submit your travel cancellation request",
+   "purpose": "Cancellation request with form",
+   "stage": "cancelled",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "7307129",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "28. Itinerary Change Request, Send Itinerary Change Request Form",
+   "subject": "Submit your travel itinerary change request",
+   "purpose": "Itinerary change request with form",
+   "stage": "asneeded",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "7307130",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "29. Cancellation Confirmation",
+   "subject": "Your trip cancellation has been processed",
+   "purpose": "Cancellation processed",
+   "stage": "cancelled",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307131",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "30. Itinerary Change Confirmation",
+   "subject": "Your itinerary has been updated",
+   "purpose": "Itinerary change confirmed",
+   "stage": "asneeded",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "7307132",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "31. Referral \"Thank You\"",
+   "subject": "Thank you for spreading the word!",
+   "purpose": "Thank a client for a referral",
+   "stage": "rel",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307485",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "32. Passport Expiration Notice",
+   "subject": "It looks like your passport is approaching expiration",
+   "purpose": "Passport expiring soon",
+   "stage": "rel",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "7307509",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "33. Flight Change Notification",
+   "subject": "Your flight details have changed",
+   "purpose": "Flight change notice with authorization form",
+   "stage": "asneeded",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "form"
+  },
+  {
+   "id": "7307513",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "34. Flight Details Needed, Send Flight Details Form",
+   "subject": "Your flight details are needed to finalize your travel plans",
+   "purpose": "Request flight details",
+   "stage": "pretrip",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307514",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "35. Birthday Email",
+   "subject": "Another year... Another adventure! Happy Birthday 🎉",
+   "purpose": "Birthday greeting",
+   "stage": "rel",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307515",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "36. Anniversary Email",
+   "subject": "Happy Anniversary 🎉",
+   "purpose": "Anniversary greeting",
+   "stage": "rel",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307516",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "37. Upcoming \"Out of Office\" Notice",
+   "subject": "Upcoming Out Of Office Notice",
+   "purpose": "Heads-up about upcoming time out of office",
+   "stage": "asneeded",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "scheduler"
+  },
+  {
+   "id": "7307517",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "39. Appreciation Email for Positive Review",
+   "subject": "Thank you for your kind words!",
+   "purpose": "Thank-you for a positive review",
+   "stage": "traveled",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307518",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "38. \"Out of Office\" Notice",
+   "subject": "AUTO-RESPONSE: Out Of Office",
+   "purpose": "Out-of-office auto-response",
+   "stage": "asneeded",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "form,scheduler"
+  },
+  {
+   "id": "7307519",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "40. Bad Review Response",
+   "subject": "Thank you for your feedback",
+   "purpose": "Response to critical feedback",
+   "stage": "traveled",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307870",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "41. Travel Insurance Touchpoint",
+   "subject": "Let’s talk about travel insurance",
+   "purpose": "Travel insurance introduction",
+   "stage": "booked",
+   "sent": "Matches an email in: All Trips | Booked; Payment Reminders",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7307875",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "42. Travel Insurance Follow-Up #1",
+   "subject": "Don’t forget to protect your trip!",
+   "purpose": "Travel insurance follow-up",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": ""
+  },
+  {
+   "id": "7307876",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "43. Final Travel Insurance Follow-Up",
+   "subject": "Last call for travel insurance!",
+   "purpose": "Last call for travel insurance",
+   "stage": "booked",
+   "sent": "Matches an email in: All Trips | Booked; FIT | Booked",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7389984",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "22. Pre-Travel Documents & Wrap-Up #2",
+   "subject": "Trip Recap: Your travel documents & wrap-up information",
+   "purpose": "Final documents and wrap-up (second version)",
+   "stage": "pretrip",
+   "sent": "Matches an email in: All Trips | Booked",
+   "matched": true,
+   "links": "social"
+  },
+  {
+   "id": "7391842",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "23. 24-Hours Flight Check-In Reminder #2",
+   "subject": "Bon Voyage!",
+   "purpose": "Flight check-in reminder (24 hours out) (second version)",
+   "stage": "pretrip",
+   "sent": "Matches an email in: All Trips | Booked (sent there with the subject “Safe Travels”)",
+   "matched": true,
+   "links": ""
+  },
+  {
+   "id": "7477016",
+   "folder": "NEW",
+   "fc": "N",
+   "name": "Visa + Health reminders",
+   "subject": "Preparing for Your Journey: Entry & Travel Requirements",
+   "purpose": "Entry, visa and health requirement reminder",
+   "stage": "planning",
+   "sent": "Matches an email in: All Trips | Planning",
+   "matched": true,
+   "links": "sherpa"
+  },
+  {
+   "id": "8230819",
+   "folder": "River Deposit / Final Payment emails (not in TBB set)",
+   "fc": "R",
+   "name": "Amadeus Deposit (River)",
+   "subject": "Your Amadeus cruise is officially booked!",
+   "purpose": "Deposit confirmation – Amadeus river cruise",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "8230881",
+   "folder": "River Deposit / Final Payment emails (not in TBB set)",
+   "fc": "R",
+   "name": "Riverside Deposit (River)",
+   "subject": "Your Riverside cruise is officially booked!",
+   "purpose": "Deposit confirmation – Riverside river cruise",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "8230959",
+   "folder": "River Deposit / Final Payment emails (not in TBB set)",
+   "fc": "R",
+   "name": "Riviera Deposit (River)",
+   "subject": "Your Riviera cruise is officially booked!",
+   "purpose": "Deposit confirmation – Riviera river cruise",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "8230980",
+   "folder": "River Deposit / Final Payment emails (not in TBB set)",
+   "fc": "R",
+   "name": "Amadeus Final Payment (river)",
+   "subject": "Your Amadeus cruise is paid in full!",
+   "purpose": "Paid-in-full confirmation – Amadeus",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "8231000",
+   "folder": "River Deposit / Final Payment emails (not in TBB set)",
+   "fc": "R",
+   "name": "Riverside Final Payment (river)",
+   "subject": "Your Riverside cruise is paid in full!",
+   "purpose": "Paid-in-full confirmation – Riverside",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  },
+  {
+   "id": "8231088",
+   "folder": "River Deposit / Final Payment emails (not in TBB set)",
+   "fc": "R",
+   "name": "Riviera Final Payment (river)",
+   "subject": "Your Riviera cruise is paid in full!",
+   "purpose": "Paid-in-full confirmation – Riviera",
+   "stage": "booked",
+   "sent": "Sent manually",
+   "matched": false,
+   "links": "other"
+  }
+ ],
+ "forms": [
+  {
+   "id": "46372",
+   "folder": "Forms (main list)",
+   "name": "01. Client Inquiry Form",
+   "kind": "Custom Form",
+   "nq": 22,
+   "fields": "Destination, travel dates & flexibility, departure city, occasion, travelers, planning phase",
+   "mapped": "",
+   "used_by": [
+    "Email template: 02. INITIAL OUTREACH FOLLOW UP",
+    "Email template: 01. INITIAL OUTREACH EMAIL SEND CLIENT INQUIRY FORM",
+    "Email template: 38. \"Out of Office\" Notice"
+   ]
+  },
+  {
+   "id": "46373",
+   "folder": "Revised Forms",
+   "name": "01.W Client Inquiry Form (Website) – in review",
+   "kind": "Trip Request",
+   "nq": 9,
+   "fields": "Flexible dates, travelers, dietary/mobility needs, reason for trip, travel & accommodation style, planning-fee acknowledgment",
+   "mapped": "Trip + contact",
+   "used_by": [
+    "Email template: 38. “OUT OF OFFICE” NOTICE"
+   ]
+  },
+  {
+   "id": "568966",
+   "folder": "Revised Forms",
+   "name": "Modern Journeys Trip Request (website form recreated)",
+   "kind": "Trip Request",
+   "nq": 5,
+   "fields": "Flexible dates, who's traveling & occasion, budget comfort, favorite past trip, anything else",
+   "mapped": "Trip + contact",
+   "used_by": []
+  },
+  {
+   "id": "113579",
+   "folder": "Forms (main list)",
+   "name": "Tern Bootcamp Test Request Form",
+   "kind": "Trip Request",
+   "nq": 4,
+   "fields": "Must-dos, best and worst past trips, prior advisor experience",
+   "mapped": "Trip + contact",
+   "used_by": []
+  },
+  {
+   "id": "46374",
+   "folder": "Forms (main list)",
+   "name": "02. Inquiry Call Scheduler",
+   "kind": "Custom Form",
+   "nq": 0,
+   "fields": "No custom questions (scheduling page)",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "37041",
+   "folder": "Forms (main list)",
+   "name": "Client Intake Form",
+   "kind": "Contact Information",
+   "nq": 0,
+   "fields": "Tern contact fields only",
+   "mapped": "Contact",
+   "used_by": []
+  },
+  {
+   "id": "46375",
+   "folder": "Revised Forms",
+   "name": "03. Client Profile Form",
+   "kind": "Contact Information",
+   "nq": 1,
+   "fields": "Tern contact & traveler fields, plus medical/dietary/mobility concerns",
+   "mapped": "Contact",
+   "used_by": [
+    "Email template: 12. PROPOSAL CONFIRMED, NEW CLIENT",
+    "Email template: 13. PROPOSAL CONFIRMED, REPEAT CLIENT",
+    "Email template: 13. Proposal Confirmed, Repeat Client"
+   ]
+  },
+  {
+   "id": "46377",
+   "folder": "Forms (main list)",
+   "name": "04. Repeat Client Profile Form",
+   "kind": "Contact Information",
+   "nq": 3,
+   "fields": "Tern contact fields, passport name & gender, insurance selection",
+   "mapped": "Contact",
+   "used_by": [
+    "Email template: 13. PROPOSAL CONFIRMED, REPEAT CLIENT",
+    "Email template: 13. Proposal Confirmed, Repeat Client"
+   ]
+  },
+  {
+   "id": "37049",
+   "folder": "Revised Forms",
+   "name": "Modern Journeys Travel Agency Agreement",
+   "kind": "Custom Form",
+   "nq": 2,
+   "fields": "Agreement to professional fees; travel-insurance recommendation acknowledgment",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "66624",
+   "folder": "Forms (main list)",
+   "name": "Travel Insurance Acknowledgment",
+   "kind": "Custom Form",
+   "nq": 2,
+   "fields": "Insurance acknowledgment (2 items)",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "46378",
+   "folder": "Forms (main list)",
+   "name": "05. 90-Day Touchpoint & Itinerary Requests",
+   "kind": "Custom Form",
+   "nq": 11,
+   "fields": "Extra activities, itinerary pace, morning routine, obligations, dining requests & dinner time, allergies, spa",
+   "mapped": "",
+   "used_by": [
+    "Email template: 16. 90-DAY TOUCHPOINT, SEND ITINERARY REQUESTS FORM",
+    "Email template: 16. 90-Day Touchpoint, Send Itinerary Requests Form",
+    "Automation in FIT | Booked: 90-Day Check-in (review)"
+   ]
+  },
+  {
+   "id": "46379",
+   "folder": "Forms (main list)",
+   "name": "06. 45-Day Touchpoint & Profile Update Form",
+   "kind": "Custom Form",
+   "nq": 31,
+   "fields": "Passport details, nationality, birthdate, loyalty/TSA numbers and more",
+   "mapped": "",
+   "used_by": [
+    "Email template: 21. 45-DAY TOUCHPOINT, SEND PROFILE UPDATE FORM",
+    "Email template: 21. 45-Day Touchpoint, Send Profile Update Form",
+    "Automation in FIT | Booked: 45-Day Check-In & Profile Refresh"
+   ]
+  },
+  {
+   "id": "46393",
+   "folder": "Forms (main list)",
+   "name": "14. Flight Details Needed",
+   "kind": "Custom Form",
+   "nq": 12,
+   "fields": "Arrival and departure flight dates, airlines, confirmation codes, airports, flight numbers, times",
+   "mapped": "",
+   "used_by": [
+    "Email template: 34. FLIGHT DETAILS NEEDED, SEND FLIGHT DETAILS REQUEST FORM"
+   ]
+  },
+  {
+   "id": "46381",
+   "folder": "Forms (main list)",
+   "name": "07. Wrap Up Call Scheduler",
+   "kind": "Custom Form",
+   "nq": 0,
+   "fields": "No custom questions (scheduling page)",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "46382",
+   "folder": "Forms (main list)",
+   "name": "08. Welcome Home Survey",
+   "kind": "Custom Form",
+   "nq": 11,
+   "fields": "Ratings for accommodations, food and planning; favorite memory; would you book again",
+   "mapped": "",
+   "used_by": [
+    "Email template: 25. WELCOME HOME EMAIL, SEND WELCOME HOME SURVEY",
+    "Email template: 25. Welcome Home Email, Send Welcome Home Survey",
+    "Automation in FIT | Booked: Welcome Home email (survey decision pending)"
+   ]
+  },
+  {
+   "id": "46383",
+   "folder": "Revised Forms",
+   "name": "09. 6-Month Post-Travel Wish List (in review)",
+   "kind": "Custom Form",
+   "nq": 6,
+   "fields": "Milestones, preferred season, dream destination, weekend getaways, ready to plan?",
+   "mapped": "",
+   "used_by": [
+    "Email template: 26. 6-MONTH POST-TRAVEL TOUCHPOINT, SEND TRAVEL WISH LIST FORM",
+    "Email template: 26. 6-Month Post-Travel Touchpoint, Send Travel Wish List Form"
+   ]
+  },
+  {
+   "id": "46384",
+   "folder": "Forms (main list)",
+   "name": "10. Cancellation Request Form",
+   "kind": "Custom Form",
+   "nq": 6,
+   "fields": "Lead traveler contact, reason for cancellation, insurance purchased?",
+   "mapped": "",
+   "used_by": [
+    "Email template: 27. CANCELLATION REQUEST, SEND CANCELLATION REQUEST FORM",
+    "Email template: 27. Cancellation Request, Send Cancellation Request Form"
+   ]
+  },
+  {
+   "id": "46385",
+   "folder": "Forms (main list)",
+   "name": "11. Itinerary Change Request Form",
+   "kind": "Custom Form",
+   "nq": 7,
+   "fields": "Lead traveler contact, reason, requested change, insurance purchased?",
+   "mapped": "",
+   "used_by": [
+    "Email template: 28. ITINERARY CHANGE REQUEST, SEND ITINERARY CHANGE REQUEST FORM",
+    "Email template: 28. Itinerary Change Request, Send Itinerary Change Request Form"
+   ]
+  },
+  {
+   "id": "46390",
+   "folder": "Forms (main list)",
+   "name": "12. Itinerary Adjustment Confirmation Form",
+   "kind": "Custom Form",
+   "nq": 1,
+   "fields": "Client confirms the updated itinerary",
+   "mapped": "",
+   "used_by": [
+    "Email template: 30. ITINERARY CHANGE CONFIRMATION",
+    "Email template: 30. Itinerary Change Confirmation"
+   ]
+  },
+  {
+   "id": "46391",
+   "folder": "Forms (main list)",
+   "name": "13. Flight Change Authorization Form",
+   "kind": "Custom Form",
+   "nq": 2,
+   "fields": "Client approves the flight change; seat-assignment reminder",
+   "mapped": "",
+   "used_by": [
+    "Email template: 33. FLIGHT CHANGE NOTIFICATION",
+    "Email template: 33. Flight Change Notification"
+   ]
+  },
+  {
+   "id": "46394",
+   "folder": "Forms (main list)",
+   "name": "15. OOO Call Scheduler",
+   "kind": "Custom Form",
+   "nq": 0,
+   "fields": "No custom questions (scheduling page)",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "95035",
+   "folder": "Archive",
+   "name": "Travel Insurance Acknowledgment (older version)",
+   "kind": "Custom Form",
+   "nq": 1,
+   "fields": "Insurance acknowledgment",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "544299",
+   "folder": "Archive",
+   "name": "Agency Agreement – per-couple fee version",
+   "kind": "Custom Form",
+   "nq": 3,
+   "fields": "Agreement items",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "40060",
+   "folder": "Archive",
+   "name": "Client-specific agreement (archived) A",
+   "kind": "Custom Form",
+   "nq": 3,
+   "fields": "Agreement items",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "126126",
+   "folder": "Archive",
+   "name": "Client-specific agreement (archived) B",
+   "kind": "Custom Form",
+   "nq": 3,
+   "fields": "Agreement items",
+   "mapped": "",
+   "used_by": []
+  },
+  {
+   "id": "132861",
+   "folder": "Archive",
+   "name": "Client-specific agreement (archived) C",
+   "kind": "Custom Form",
+   "nq": 2,
+   "fields": "Agreement items",
+   "mapped": "",
+   "used_by": []
+  }
+ ]
+}
