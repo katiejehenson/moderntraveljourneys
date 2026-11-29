@@ -404,59 +404,8 @@
    ]
   },
   {
-   "id": "198948",
-   "name": "All | Trip Status",
-   "folder": "",
-   "aa": {
-    "on": true,
-    "rule": "Trip status changes to Booked",
-    "type": "All trips"
-   },
-   "desc": "",
-   "applied_stage": 4,
-   "tasks": [],
-   "autos": [
-    [
-     "1087882",
-     "Leaving Soon",
-     "active",
-     "Trip Starts",
-     "",
-     "before",
-     30,
-     "update",
-     "Prep to Travel (-30 days)",
-     ""
-    ],
-    [
-     "1087883",
-     "Trip Status change to Traveling",
-     "active",
-     "Trip Starts",
-     "",
-     "after",
-     0,
-     "update",
-     "Traveling",
-     ""
-    ],
-    [
-     "1087881",
-     "Trip Status change to Traveled",
-     "active",
-     "Trip Ends",
-     "",
-     "after",
-     0,
-     "update",
-     "Traveled",
-     ""
-    ]
-   ]
-  },
-  {
    "id": "119397",
-   "name": "Payment Reminders",
+   "name": "Payment Reminders + Trip Status Updates",
    "folder": "",
    "aa": {
     "on": false,
@@ -523,16 +472,16 @@
      "Primary client"
     ],
     [
-     "702923",
-     "Travel Insurance",
+     "1088000",
+     "Trip Status = Prep to Travel (-30 days)",
      "active",
-     "Trip Status Changes",
-     "Booked",
-     "immediately",
-     0,
-     "email",
-     "Let’s talk about travel insurance",
-     "Primary client"
+     "Trip Starts",
+     "",
+     "before",
+     30,
+     "update",
+     "Prep to Travel (-30 days)",
+     ""
     ],
     [
      "702911",
@@ -1564,7 +1513,7 @@
    "subject": "Thank you for your payment!",
    "purpose": "Thanks the client for authorizing a payment",
    "stage": "booked",
-   "sent": "Matches an email in: Payment Reminders",
+   "sent": "Matches an email in: Payment Reminders + Trip Status Updates",
    "matched": true,
    "links": ""
   },
@@ -2068,7 +2017,7 @@
    "subject": "Your payment is past due ‼️",
    "purpose": "Past-due payment notice",
    "stage": "booked",
-   "sent": "Matches an email in: Payment Reminders",
+   "sent": "Matches an email in: Payment Reminders + Trip Status Updates",
    "matched": true,
    "links": ""
   },
@@ -2320,7 +2269,7 @@
    "subject": "Let’s talk about travel insurance",
    "purpose": "Travel insurance introduction",
    "stage": "booked",
-   "sent": "Matches an email in: All Trips | Booked; Payment Reminders",
+   "sent": "Matches an email in: All Trips | Booked",
    "matched": true,
    "links": ""
   },

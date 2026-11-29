@@ -247,12 +247,11 @@ for folder in ["Forms (main list)","Revised Forms","Archive"]:
 inactive = [(w,a) for w in W for a in w["autos"] if a[2]=="inactive"]
 unmatched_forms = [f for f in forms if not f["used_by"] and f["folder"]!="Archive"]
 gtk = [
- ("Auto-Apply is on for two Workflows", "<b>All | Trip Status</b> applies itself when a trip moves to Booked, and <b>01c. Fee | Charged</b> when the “Fee charged” tag is added. The other ten have an Auto-Apply rule filled in but switched off, so they run only when you apply them to a trip or use Bulk Apply."),
- (f"{len(inactive)} Automations are Inactive", "They’re counted in the overview, marked Inactive in the Workflow catalog, and won’t send until switched on for a trip. Several are meant to be edited and activated per trip (the cruise Tasks remind you to do this); a few have notes in their names such as “survey decision pending”."),
+ ("Auto-Apply is on for one Workflow", "Only <b>01c. Fee | Charged</b> applies itself (when the “Fee charged” tag is added). The other ten have an Auto-Apply rule filled in but switched off, so they run only when you apply them to a trip or use Bulk Apply."),
+ (f"{len(inactive)} Automations are Inactive", "They’re counted in the overview, marked Inactive in the Workflow catalog, and won’t send until switched on for a trip. Several are meant to be edited and activated per trip (the cruise Tasks remind you to do this)."),
  ("Two versions of each cruise Workflow", "PREM/LUX and RIVER cruise Workflows exist both in the Cruise folder (fuller, 14–15 Automations) and in the main list (shorter, 4 Automations), and each pair uses the same Auto-Apply tag. Worth deciding which set is current before switching either on."),
- ("Insurance email appears in two Workflows", "“Let’s talk about travel insurance” is sent at Booked by both <b>Payment Reminders</b> and <b>All Trips | Booked</b>. If both Workflows go on one trip, the client could get it twice."),
  ("Automations carry their own copy of each email", "Tern stores the email text inside each Automation. The “Sent by” column matches library templates to Automations by subject line, so a template edit won’t reach the Workflow until it’s re-added. Most cruise emails live only inside their Workflows."),
- ("Trip Status updates are set in two places", "<b>All | Trip Status</b> and <b>Payment Reminders</b> both move trips to Traveling and Traveled. If both are on a trip, the second update simply repeats the first, but keeping status changes only in All | Trip Status makes them easier to manage."),
+ ("Trip Status updates depend on Payment Reminders", "<b>Payment Reminders + Trip Status Updates</b> now holds every automatic status change: Prep to Travel (-30 days) 30 days out, Traveling at the start date, Traveled at the end date. Its Auto-Apply rule (status changes to Booked) is switched off, so trips only move through these statuses once the Workflow is applied. Switching its Auto-Apply on would make this happen on every booked trip."),
  ("Proposals and Cancelled are manual", "During Planning, Automations send Tern access, the visa reminder and the approval email, but proposal and follow-up emails (#07–#11) are sent by hand. Nothing is set to run when a trip moves to Cancelled."),
  ("Relationship touches are manual", "There are no Contact Workflows yet. Birthday, anniversary, passport-expiration and referral emails exist as templates and could run from Contact Automations (Birthday, Anniversary, Passport expiration)."),
  ("Two template sets side by side", "The <b>Tique</b> folder holds 40 earlier versions of the numbered starter emails; <b>NEW</b> holds the rewritten versions (4 more are in NEW / Archive). The Tique set isn’t used by any Workflow."),
@@ -304,7 +303,7 @@ page = f'''<!DOCTYPE html>
 <p class="lead">Columns are your Trip Statuses. Each row is a Workflow; each cell counts the emails, other Automations and Tasks that run while a trip is in that status, placed by their Trigger and timing. Click a row to see every step in the Workflow catalog.</p>
 <div class="ov-wrap"><div class="ov">{overlay}</div></div>
 <div class="legend"><span class="cnt">✉ Email Automations</span><span class="cnt">⚙ Other Automations (status update, AI Agent, create Task)</span><span class="cnt task">✓ Tasks</span><span class="cnt off">Inactive (included in the counts)</span></div>
-<p class="key">Columns follow the Trip Statuses in this account’s trip settings, in order. Booked covers everything from booking until 30 days before departure; <b>All | Trip Status</b> then moves the trip to Prep to Travel (-30 days), then to Traveling on the start date and Traveled on the end date. Items timed before Trip Starts sit under Booked when they’re more than 30 days out and under Prep to Travel when they’re 30 days or less. Tasks timed “after Task creation” sit under the status their Workflow is applied at; 01c. Fee | Charged sits under Planning because the fee confirmation kicks off planning.</p>
+<p class="key">Columns follow the Trip Statuses in this account’s trip settings, in order. Booked covers everything from booking until 30 days before departure; <b>Payment Reminders + Trip Status Updates</b> then moves the trip to Prep to Travel (-30 days), then to Traveling on the start date and Traveled on the end date. Items timed before Trip Starts sit under Booked when they’re more than 30 days out and under Prep to Travel when they’re 30 days or less. Tasks timed “after Task creation” sit under the status their Workflow is applied at; 01c. Fee | Charged sits under Planning because the fee confirmation kicks off planning.</p>
 </section>
 
 <section id="workflows"><h2>Workflow catalog</h2><p class="lead">Every Workflow under My Templates. Open a Workflow to see all of its Automations and Tasks in trip order; the line under each step names the Trip Status it runs in.</p>
@@ -320,7 +319,7 @@ page = f'''<!DOCTYPE html>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="forms" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="forms" data-open="0">Close all</button></div>
 {fo_html}</section>
 
-<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026 (Workflows re-checked 10:45 a.m. ET). Nothing in Tern was changed.</footer>
+<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026 (Workflows re-checked 10:50 a.m. ET). Nothing in Tern was changed.</footer>
 </main>
 <script src="assets/js/main.js"></script>
 </body>
