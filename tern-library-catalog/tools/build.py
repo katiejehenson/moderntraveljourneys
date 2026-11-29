@@ -248,14 +248,12 @@ inactive = [(w,a) for w in W for a in w["autos"] if a[2]=="inactive"]
 unmatched_forms = [f for f in forms if not f["used_by"] and f["folder"]!="Archive"]
 gtk = [
  ("Auto-Apply is on for one Workflow", "Only <b>01c. Fee | Charged</b> applies itself (when the “Fee charged” tag is added). The other ten have an Auto-Apply rule filled in but switched off, so they run only when you apply them to a trip or use Bulk Apply."),
- (f"{len(inactive)} Automations are Inactive", "They’re counted in the overview, marked Inactive in the Workflow catalog, and won’t send until switched on for a trip. Several are meant to be edited and activated per trip (the cruise Tasks remind you to do this)."),
- ("Two versions of each cruise Workflow", "PREM/LUX and RIVER cruise Workflows exist both in the Cruise folder (fuller, 14–15 Automations) and in the main list (shorter, 4 Automations), and each pair uses the same Auto-Apply tag. Worth deciding which set is current before switching either on."),
+ (f"{len(inactive)} Automations are Inactive", "They’re counted in the overview, marked Inactive in the Workflow catalog, and won’t send until switched on for a trip. Several are meant to be switched on only for the trips that need them, such as the insurance last call and the 15-day trip review."),
  ("Automations carry their own copy of each email", "Tern stores the email text inside each Automation. The “Sent by” column matches library templates to Automations by subject line, so a template edit won’t reach the Workflow until it’s re-added. Most cruise emails live only inside their Workflows."),
  ("Trip Status updates depend on Payment Reminders", "<b>Payment Reminders + Trip Status Updates</b> now holds every automatic status change: Prep to Travel (-30 days) 30 days out, Traveling at the start date, Traveled at the end date. Its Auto-Apply rule (status changes to Booked) is switched off, so trips only move through these statuses once the Workflow is applied. Switching its Auto-Apply on would make this happen on every booked trip."),
  ("Proposals and Cancelled are manual", "During Planning, Automations send Tern access, the visa reminder and the approval email, but proposal and follow-up emails (#07–#11) are sent by hand. Nothing is set to run when a trip moves to Cancelled."),
  ("Relationship touches are manual", "There are no Contact Workflows yet. Birthday, anniversary, passport-expiration and referral emails exist as templates and could run from Contact Automations (Birthday, Anniversary, Passport expiration)."),
  ("Two template sets side by side", "The <b>Tique</b> folder holds 40 earlier versions of the numbered starter emails; <b>NEW</b> holds the rewritten versions (4 more are in NEW / Archive). The Tique set isn’t used by any Workflow."),
- ("Small gap to tidy", "The two cruise check-in reminders (PREM/LUX and RIVER, both Inactive) have the number of days before Trip Starts left blank, so they need a day count before they’re switched on."),
  (f"{len(unmatched_forms)} current forms aren’t sent from an email", "Not linked or inserted in any email template or Automation: " + ", ".join(f["name"] for f in unmatched_forms) + ". That’s fine if you share them from the trip or your website. Five forms are in Archive, three of them client-specific agreements."),
 ]
 gtk_html = "".join(f'<div class="g"><h4>{h}</h4><p>{p}</p></div>' for h,p in gtk)
@@ -287,7 +285,7 @@ page = f'''<!DOCTYPE html>
 
 <main class="wrap">
 <section id="metrics"><div class="metrics">
-  <div class="metric"><div class="n">{C["wf"]}</div><div class="l">Workflows</div><div class="s">All Trip Workflows · 2 in the Cruise folder</div></div>
+  <div class="metric"><div class="n">{C["wf"]}</div><div class="l">Workflows</div><div class="s">All Trip Workflows</div></div>
   <div class="metric"><div class="n">{C["au"]}</div><div class="l">Automations</div><div class="s">{C["au_on"]} active · {C["au_off"]} inactive</div></div>
   <div class="metric"><div class="n">{C["ta"]}</div><div class="l">Tasks</div><div class="s">Inside Workflows</div></div>
   <div class="metric"><div class="n">{C["em"]}</div><div class="l">Email Templates</div><div class="s">5 folders</div></div>
@@ -296,7 +294,7 @@ page = f'''<!DOCTYPE html>
 
 <section id="notes"><h2>Good to know</h2><p class="lead">Notes from the review, for your next tidy-up.</p>
 <div class="gtk">{gtk_html}</div>
-<div class="take"><h2>Key takeaway</h2><p>Modern Travel Journeys has a strong, well-labelled library: a full booked-trip journey from 180 days out through the 6-month follow-up, rewritten client emails, and forms for every major step. The next win is choosing one current version of each cruise and insurance sequence, then deciding which Workflows should apply themselves, so the right emails go out without manual steps. A duplicate review is the natural next step.</p></div>
+<div class="take"><h2>Key takeaway</h2><p>Modern Travel Journeys has a strong, well-labelled library: a full booked-trip journey from 180 days out through the 6-month follow-up, rewritten client emails, and forms for every major step. The next win is deciding which Workflows should apply themselves, starting with Payment Reminders + Trip Status Updates, so payments, status changes and the right emails happen without manual steps.</p></div>
 </section>
 
 <section id="overlay"><h2>Overview: how your library runs on a trip</h2>
@@ -319,7 +317,7 @@ page = f'''<!DOCTYPE html>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="forms" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="forms" data-open="0">Close all</button></div>
 {fo_html}</section>
 
-<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026 (Workflows and form links re-checked 10:55 a.m. ET). Nothing in Tern was changed.</footer>
+<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026 (Workflows re-checked 11:00 a.m. ET). Nothing in Tern was changed.</footer>
 </main>
 <script src="assets/js/main.js"></script>
 </body>
