@@ -227,21 +227,21 @@ for g in GROUPS:
     if not ts: continue
     ts.sort(key=lambda t: (t["fc"]=="T", t["fc"]=="NX", t["name"]))
     nauto = sum(t["matched"] for t in ts)
-    items = "".join(f'''<details class="ci-item" id="e{t["id"]}"><summary><span class="it"><b>{H(t["name"])}</b><span class="sub">{H(t["subject"])}</span></span>{'<span class="badge">In a Workflow</span>' if t["matched"] else ""}</summary>
-<dl class="kv"><dt>Subject</dt><dd>{H(t["subject"])}</dd><dt>Purpose</dt><dd>{H(t["purpose"])}</dd><dt>Folder</dt><dd>{H(t["folder"])}</dd><dt>Sent by</dt><dd>{H(t["sent"])}</dd></dl></details>''' for t in ts)
-    em_html += f'''<div class="grp"><h3 class="sg">{H(GROUPS[g])}<small>{len(ts)} template{"s" if len(ts)!=1 else ""}{f" · {nauto} also in a Workflow" if nauto else ""}</small></h3>{items}</div>\n'''
+    rows = "".join(f'<tr id="e{t["id"]}"><td class="nm">{H(t["name"])}<div class="sub">{H(t["folder"])}</div></td><td>{H(t["subject"])}</td><td>{H(t["purpose"])}</td><td>{H(t["sent"])}</td></tr>' for t in ts)
+    em_html += f'''<details class="dd"><summary><span class="dt">{H(GROUPS[g])}</span><span class="dc">{len(ts)} template{"s" if len(ts)!=1 else ""}{f" · {nauto} also in a Workflow" if nauto else ""}</span></summary>
+<div class="tw"><table class="et stack"><thead><tr><th>Name</th><th>Subject</th><th>Purpose</th><th>Sent by</th></tr></thead><tbody>{rows}</tbody></table></div></details>\n'''
 
-# ---------- forms: collapsible per form, grouped by folder ----------
-def form_item(f):
-    sent = "<ul>"+"".join("<li>"+H(u)+"</li>" for u in f["used_by"])+"</ul>" if f["used_by"] else "Not linked from any email or Automation – shared directly or from the trip."
-    saves = f"Saves to the Tern {H(f['mapped'].lower())} record" if f["mapped"] else "Responses stay with the form"
-    return f'''<details class="ci-item" id="f{f["id"]}"><summary><span class="it"><b>{H(f["name"])}</b><span class="sub">{H(f["kind"])}{f" · {f['nq']} custom questions" if f["nq"] else ""}</span></span>{'<span class="badge">Linked from email</span>' if f["used_by"] else ""}</summary>
-<dl class="kv"><dt>Key fields</dt><dd>{H(f["fields"])}</dd><dt>Saves to</dt><dd>{saves}</dd><dt>Sent from</dt><dd>{sent}</dd></dl></details>'''
+# ---------- forms: dropdown per folder ----------
+def form_card(f):
+    return f'''<div class="form" id="f{f["id"]}"><h3>{H(f["name"])}</h3><p class="fp"><span class="sub">{H(f["kind"])}{" · saves to the Tern "+H(f["mapped"].lower())+" record" if f["mapped"] else ""}</span></p>
+<div class="fk">Key fields</div><p class="fu">{H(f["fields"])}{f" ({f['nq']} custom questions)" if f["nq"] else ""}</p>
+<div class="fk">Sent from</div>{"<ul>"+"".join("<li>"+H(u)+"</li>" for u in f["used_by"])+"</ul>" if f["used_by"] else "<p class=fu>Not linked from any email or Automation – shared directly or from the trip.</p>"}</div>'''
 fo_html = ""
 for folder in ["Forms (main list)","Revised Forms","Archive"]:
     fs = [f for f in forms if f["folder"]==folder]
     linked = sum(bool(f["used_by"]) for f in fs)
-    fo_html += f'''<div class="grp"><h3 class="sg">{H(folder)}<small>{len(fs)} forms · {linked} linked from an email</small></h3>{"".join(form_item(f) for f in fs)}</div>\n'''
+    fo_html += f'''<details class="dd"><summary><span class="dt">{H(folder)}</span><span class="dc">{len(fs)} forms · {linked} linked from an email</span></summary>
+<div class="forms">{"".join(form_card(f) for f in fs)}</div></details>\n'''
 
 # ---------- good to know ----------
 inactive = [(w,a) for w in W for a in w["autos"] if a[2]=="inactive"]
@@ -311,11 +311,11 @@ page = f'''<!DOCTYPE html>
 {wf_html}
 </section>
 
-<section id="emails"><h2>Email template catalog</h2><p class="lead">All {C["em"]} templates in Library › Emails, grouped by Trip Status. Click a template to see its purpose, folder and whether an Automation sends the same email.</p>
+<section id="emails"><h2>Email template catalog</h2><p class="lead">All {C["em"]} templates in Library › Emails, grouped by Trip Status. Open a group to see its templates. “Sent by” shows whether an Automation sends the same email.</p>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="emails" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="emails" data-open="0">Close all</button></div>
 {em_html}</section>
 
-<section id="forms"><h2>Forms catalog</h2><p class="lead">All {C["fo"]} forms in Library › Forms, grouped by folder. Click a form to see its key fields and where it’s sent from.</p>
+<section id="forms"><h2>Forms catalog</h2><p class="lead">All {C["fo"]} forms in Library › Forms, grouped by folder. Open a folder to see its forms.</p>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="forms" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="forms" data-open="0">Close all</button></div>
 {fo_html}</section>
 
