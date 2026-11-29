@@ -2441,7 +2441,10 @@
    "nq": 5,
    "fields": "Flexible dates, who's traveling & occasion, budget comfort, favorite past trip, anything else",
    "mapped": "Trip + contact",
-   "used_by": []
+   "used_by": [
+    "Email template: 01. Initial Outreach Email Send Client Inquiry Form (copy to email client)",
+    "Email template: 02. Initial Outreach Follow Up (copy to email client)"
+   ]
   },
   {
    "id": "113579",
@@ -2484,7 +2487,11 @@
    "used_by": [
     "Email template: 12. PROPOSAL CONFIRMED, NEW CLIENT",
     "Email template: 13. PROPOSAL CONFIRMED, REPEAT CLIENT",
-    "Email template: 13. Proposal Confirmed, Repeat Client"
+    "Email template: 13. Proposal Confirmed, Repeat Client",
+    "Email template: Agency Agreement Email | New Client",
+    "Email template: Agency Agreement Email | Existing Client",
+    "Automation in 01a. Lead | New Client: Agency Agreement & Client Profile",
+    "Automation in 01b. Lead | Existing Client: Agency Agreement"
    ]
   },
   {
@@ -2508,7 +2515,13 @@
    "nq": 2,
    "fields": "Agreement to professional fees; travel-insurance recommendation acknowledgment",
    "mapped": "",
-   "used_by": []
+   "used_by": [
+    "Email template: 05. RECAP OF INTAKE CALL",
+    "Email template: Agency Agreement Email | New Client",
+    "Email template: Agency Agreement Email | Existing Client",
+    "Automation in 01a. Lead | New Client: Agency Agreement & Client Profile",
+    "Automation in 01b. Lead | Existing Client: Agency Agreement"
+   ]
   },
   {
    "id": "66624",
@@ -2557,7 +2570,8 @@
    "fields": "Arrival and departure flight dates, airlines, confirmation codes, airports, flight numbers, times",
    "mapped": "",
    "used_by": [
-    "Email template: 34. FLIGHT DETAILS NEEDED, SEND FLIGHT DETAILS REQUEST FORM"
+    "Email template: 34. FLIGHT DETAILS NEEDED, SEND FLIGHT DETAILS REQUEST FORM",
+    "Email template: 34. Flight Details Needed, Send Flight Details Form"
    ]
   },
   {
@@ -2593,7 +2607,8 @@
    "mapped": "",
    "used_by": [
     "Email template: 26. 6-MONTH POST-TRAVEL TOUCHPOINT, SEND TRAVEL WISH LIST FORM",
-    "Email template: 26. 6-Month Post-Travel Touchpoint, Send Travel Wish List Form"
+    "Email template: 26. 6-Month Post-Travel Touchpoint, Send Travel Wish List Form",
+    "Automation in All Trips | Booked: 6-Month Post Follow-up Travel wish list"
    ]
   },
   {

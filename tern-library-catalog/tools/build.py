@@ -235,12 +235,12 @@ for g in GROUPS:
 def form_card(f):
     return f'''<div class="form" id="f{f["id"]}"><h3>{H(f["name"])}</h3><p class="fp"><span class="sub">{H(f["kind"])}{" · saves to the Tern "+H(f["mapped"].lower())+" record" if f["mapped"] else ""}</span></p>
 <div class="fk">Key fields</div><p class="fu">{H(f["fields"])}{f" ({f['nq']} custom questions)" if f["nq"] else ""}</p>
-<div class="fk">Sent from</div>{"<ul>"+"".join("<li>"+H(u)+"</li>" for u in f["used_by"])+"</ul>" if f["used_by"] else "<p class=fu>Not linked from any email or Automation – shared directly or from the trip.</p>"}</div>'''
+<div class="fk">Sent from (linked or inserted)</div>{"<ul>"+"".join("<li>"+H(u)+"</li>" for u in f["used_by"])+"</ul>" if f["used_by"] else "<p class=fu>Not linked or inserted in any email or Automation – shared directly or from the trip.</p>"}</div>'''
 fo_html = ""
 for folder in ["Forms (main list)","Revised Forms","Archive"]:
     fs = [f for f in forms if f["folder"]==folder]
     linked = sum(bool(f["used_by"]) for f in fs)
-    fo_html += f'''<details class="dd"><summary><span class="dt">{H(folder)}</span><span class="dc">{len(fs)} forms · {linked} linked from an email</span></summary>
+    fo_html += f'''<details class="dd"><summary><span class="dt">{H(folder)}</span><span class="dc">{len(fs)} forms · {linked} sent from an email</span></summary>
 <div class="forms">{"".join(form_card(f) for f in fs)}</div></details>\n'''
 
 # ---------- good to know ----------
@@ -255,8 +255,8 @@ gtk = [
  ("Proposals and Cancelled are manual", "During Planning, Automations send Tern access, the visa reminder and the approval email, but proposal and follow-up emails (#07–#11) are sent by hand. Nothing is set to run when a trip moves to Cancelled."),
  ("Relationship touches are manual", "There are no Contact Workflows yet. Birthday, anniversary, passport-expiration and referral emails exist as templates and could run from Contact Automations (Birthday, Anniversary, Passport expiration)."),
  ("Two template sets side by side", "The <b>Tique</b> folder holds 40 earlier versions of the numbered starter emails; <b>NEW</b> holds the rewritten versions (4 more are in NEW / Archive). The Tique set isn’t used by any Workflow."),
- ("Small gaps to tidy", "“34. Flight Details Needed” in NEW doesn’t link the Flight Details form yet (the earlier version did). Two cruise check-in reminders have no day count set."),
- (f"{len(unmatched_forms)} current forms aren’t linked from an email", "Including the website inquiry forms, the agency agreement, the insurance acknowledgment and the call schedulers. That’s fine if you share them from the trip; see each form in the Forms catalog. Five forms are in Archive, three of them client-specific agreements."),
+ ("Small gap to tidy", "The two cruise check-in reminders (PREM/LUX and RIVER, both Inactive) have the number of days before Trip Starts left blank, so they need a day count before they’re switched on."),
+ (f"{len(unmatched_forms)} current forms aren’t sent from an email", "Not linked or inserted in any email template or Automation: " + ", ".join(f["name"] for f in unmatched_forms) + ". That’s fine if you share them from the trip or your website. Five forms are in Archive, three of them client-specific agreements."),
 ]
 gtk_html = "".join(f'<div class="g"><h4>{h}</h4><p>{p}</p></div>' for h,p in gtk)
 
@@ -319,7 +319,7 @@ page = f'''<!DOCTYPE html>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="forms" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="forms" data-open="0">Close all</button></div>
 {fo_html}</section>
 
-<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026 (Workflows re-checked 10:50 a.m. ET). Nothing in Tern was changed.</footer>
+<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026 (Workflows and form links re-checked 10:55 a.m. ET). Nothing in Tern was changed.</footer>
 </main>
 <script src="assets/js/main.js"></script>
 </body>
