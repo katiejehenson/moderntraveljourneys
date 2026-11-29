@@ -428,6 +428,57 @@
    ]
   },
   {
+   "id": "allstatus",
+   "name": "All | Trip Status",
+   "folder": "",
+   "aa": {
+    "on": true,
+    "rule": "Trip status changes to Booked",
+    "type": "All trips"
+   },
+   "desc": "",
+   "applied_stage": 4,
+   "tasks": [],
+   "autos": [
+    [
+     "ts1",
+     "Leaving Soon",
+     "active",
+     "Trip Starts",
+     "",
+     "before",
+     30,
+     "update",
+     "Prep to Travel (-30 days)",
+     ""
+    ],
+    [
+     "ts2",
+     "Trip Status change to Traveling",
+     "active",
+     "Trip Starts",
+     "",
+     "after",
+     0,
+     "update",
+     "Traveling",
+     ""
+    ],
+    [
+     "ts3",
+     "Trip Status change to Traveled",
+     "active",
+     "Trip Ends",
+     "",
+     "after",
+     0,
+     "update",
+     "Traveled",
+     ""
+    ]
+   ]
+  },
+  {
    "id": "119397",
    "name": "Payment Reminders",
    "folder": "",
