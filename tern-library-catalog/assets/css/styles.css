@@ -163,3 +163,15 @@ tr.tot td{font-weight:800;border-top:2px solid var(--line)}
 @media (max-width:600px){.kv{grid-template-columns:1fr;gap:2px;padding-left:14px}.kv dd{margin-bottom:8px}.badge{display:none}}
 @media (prefers-reduced-motion:reduce){.ci-item>summary::before{transition:none}}
 @media print{.ci-item>summary::before{display:none}.ci-item{border-color:var(--line)}.kv{padding:6px 10px;font-size:8.5pt}.it{font-size:9pt}}
+/* collapsible Workflow cards */
+details.wf{overflow:hidden}
+details.wf>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--soft);min-height:44px}
+details.wf>summary::-webkit-details-marker{display:none}
+details.wf>summary::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-right:2px solid var(--turq);border-bottom:2px solid var(--turq);transform:rotate(-45deg);transition:transform .15s}
+details.wf[open]>summary::before{transform:rotate(45deg)}
+details.wf[open]>summary{border-bottom:1px solid var(--line)}
+details.wf>summary:focus-visible{outline:2px solid var(--turq);outline-offset:-2px}
+.wfh{flex:1;display:flex;flex-direction:column}
+.wfh .desc{display:block;margin:8px 0 0;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){details.wf>summary::before{transition:none}}
+@media print{details.wf>summary::before{display:none} details.wf>summary{break-after:avoid}}

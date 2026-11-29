@@ -214,9 +214,9 @@ def wf_card(w):
     rows.sort(key=lambda r: (r[0], r[1]))
     src = "Earlier cruise set (Cruise folder)" if w["folder"] else "In-house"
     na = len(w["autos"]); ina = sum(a[2]=="inactive" for a in w["autos"])
-    return f'''<article class="wf" id="w{w["id"]}"><header><h3>{H(w["name"])}</h3><div class="meta"><span>Trip Workflow</span><span>Folder: {H(w["folder"] or "Workflows (main list)")}</span><span>Source: {src}</span>
-<span>Auto-Apply: <b>{"On" if aa["on"] else "Off"}</b> – {H(aa["rule"])}{(" · "+H(aa["type"])) if aa["type"] else ""}</span><span>{na} Automations ({na-ina} active, {ina} inactive) · {len(w["tasks"])} Tasks</span></div>{f'<p class="fp desc">{H(w["desc"])}</p>' if w["desc"] else ""}</header>
-<div class="tw"><table class="stack"><thead><tr><th>Step</th><th>Type</th><th>Trigger / timing</th><th>What happens</th><th>Status</th></tr></thead><tbody>{"".join(r for *_,r in rows)}</tbody></table></div></article>'''
+    return f'''<details class="wf" id="w{w["id"]}"><summary><span class="wfh"><h3>{H(w["name"])}</h3><span class="meta"><span>Trip Workflow</span><span>Folder: {H(w["folder"] or "Workflows (main list)")}</span><span>Source: {src}</span>
+<span>Auto-Apply: <b>{"On" if aa["on"] else "Off"}</b> – {H(aa["rule"])}{(" · "+H(aa["type"])) if aa["type"] else ""}</span><span>{na} Automations ({na-ina} active, {ina} inactive) · {len(w["tasks"])} Tasks</span></span>{f'<span class="fp desc">{H(w["desc"])}</span>' if w["desc"] else ""}</span></summary>
+<div class="tw"><table class="stack"><thead><tr><th>Step</th><th>Type</th><th>Trigger / timing</th><th>What happens</th><th>Status</th></tr></thead><tbody>{"".join(r for *_,r in rows)}</tbody></table></div></details>'''
 wf_html = "\n".join(wf_card(w) for w in W)
 
 # ---------- email templates: dropdown per Trip Status ----------
@@ -307,7 +307,8 @@ page = f'''<!DOCTYPE html>
 <p class="key">Columns follow the Trip Statuses in this account’s trip settings, in order. Booked covers everything from booking until 30 days before departure; <b>All | Trip Status</b> then moves the trip to Prep to Travel (-30 days), then to Traveling on the start date and Traveled on the end date. Items timed before Trip Starts sit under Booked when they’re more than 30 days out and under Prep to Travel when they’re 30 days or less. Tasks timed “after Task creation” sit under the status their Workflow is applied at; 01c. Fee | Charged sits under Planning because the fee confirmation kicks off planning.</p>
 </section>
 
-<section id="workflows"><h2>Workflow catalog</h2><p class="lead">Every Workflow under My Templates with all of its Automations and Tasks, in trip order. The line under each step names the Trip Status it runs in.</p>
+<section id="workflows"><h2>Workflow catalog</h2><p class="lead">Every Workflow under My Templates. Open a Workflow to see all of its Automations and Tasks in trip order; the line under each step names the Trip Status it runs in.</p>
+<div class="dd-tools"><button type="button" class="ddbtn" data-target="workflows" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="workflows" data-open="0">Close all</button></div>
 {wf_html}
 </section>
 
