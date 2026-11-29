@@ -250,13 +250,13 @@ gtk = [
  ("Auto-Apply is on for two Workflows", "<b>All | Trip Status</b> applies itself when a trip moves to Booked, and <b>01c. Fee | Charged</b> when the “Fee charged” tag is added. The other ten have an Auto-Apply rule filled in but switched off, so they run only when you apply them to a trip or use Bulk Apply."),
  (f"{len(inactive)} Automations are Inactive", "They’re counted in the overview, marked Inactive in the Workflow catalog, and won’t send until switched on for a trip. Several are meant to be edited and activated per trip (the cruise Tasks remind you to do this); a few have notes in their names such as “survey decision pending”."),
  ("Two versions of each cruise Workflow", "PREM/LUX and RIVER cruise Workflows exist both in the Cruise folder (fuller, 14–15 Automations) and in the main list (shorter, 4 Automations), and each pair uses the same Auto-Apply tag. Worth deciding which set is current before switching either on."),
- ("Insurance emails appear in more than one Workflow", "“Let’s talk about travel insurance” is sent at Booked by both <b>Payment Reminders</b> and <b>All Trips | Booked</b>, and “Last call for travel insurance!” sits in <b>FIT | Booked</b> and <b>All Trips | Booked</b>. If both Workflows go on one trip, the client could get it twice."),
+ ("Insurance email appears in two Workflows", "“Let’s talk about travel insurance” is sent at Booked by both <b>Payment Reminders</b> and <b>All Trips | Booked</b>. If both Workflows go on one trip, the client could get it twice."),
  ("Automations carry their own copy of each email", "Tern stores the email text inside each Automation. The “Sent by” column matches library templates to Automations by subject line, so a template edit won’t reach the Workflow until it’s re-added. Most cruise emails live only inside their Workflows."),
  ("Trip Status updates are set in two places", "<b>All | Trip Status</b> and <b>Payment Reminders</b> both move trips to Traveling and Traveled. If both are on a trip, the second update simply repeats the first, but keeping status changes only in All | Trip Status makes them easier to manage."),
  ("Proposals and Cancelled are manual", "During Planning, Automations send Tern access, the visa reminder and the approval email, but proposal and follow-up emails (#07–#11) are sent by hand. Nothing is set to run when a trip moves to Cancelled."),
  ("Relationship touches are manual", "There are no Contact Workflows yet. Birthday, anniversary, passport-expiration and referral emails exist as templates and could run from Contact Automations (Birthday, Anniversary, Passport expiration)."),
  ("Two template sets side by side", "The <b>Tique</b> folder holds 40 earlier versions of the numbered starter emails; <b>NEW</b> holds the rewritten versions (4 more are in NEW / Archive). The Tique set isn’t used by any Workflow."),
- ("Small gaps to tidy", "“34. Flight Details Needed” in NEW doesn’t link the Flight Details form yet (the earlier version did). Two cruise check-in reminders have no day count set. The Welcome Home email in FIT | Booked has no recipient chosen."),
+ ("Small gaps to tidy", "“34. Flight Details Needed” in NEW doesn’t link the Flight Details form yet (the earlier version did). Two cruise check-in reminders have no day count set."),
  (f"{len(unmatched_forms)} current forms aren’t linked from an email", "Including the website inquiry forms, the agency agreement, the insurance acknowledgment and the call schedulers. That’s fine if you share them from the trip; see each form in the Forms catalog. Five forms are in Archive, three of them client-specific agreements."),
 ]
 gtk_html = "".join(f'<div class="g"><h4>{h}</h4><p>{p}</p></div>' for h,p in gtk)
@@ -320,7 +320,7 @@ page = f'''<!DOCTYPE html>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="forms" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="forms" data-open="0">Close all</button></div>
 {fo_html}</section>
 
-<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026. Nothing in Tern was changed.</footer>
+<footer>Read-only catalog prepared by VAST365 from the Tern account on November 29, 2026 (Workflows re-checked 10:45 a.m. ET). Nothing in Tern was changed.</footer>
 </main>
 <script src="assets/js/main.js"></script>
 </body>

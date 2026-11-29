@@ -400,35 +400,11 @@
      "email",
      "Just checking in!",
      "Primary client"
-    ],
-    [
-     "679817",
-     "Welcome Home email (survey decision pending)",
-     "inactive",
-     "Trip Ends",
-     "",
-     "after",
-     2,
-     "email",
-     "Welcome home - How was your trip?",
-     "(not set)"
-    ],
-    [
-     "1084874",
-     "Insurance prompt before final payment",
-     "inactive",
-     "Final Payment Due",
-     "",
-     "before",
-     14,
-     "email",
-     "Last call for travel insurance!",
-     "Primary client"
     ]
    ]
   },
   {
-   "id": "allstatus",
+   "id": "198948",
    "name": "All | Trip Status",
    "folder": "",
    "aa": {
@@ -441,7 +417,7 @@
    "tasks": [],
    "autos": [
     [
-     "ts1",
+     "1087882",
      "Leaving Soon",
      "active",
      "Trip Starts",
@@ -453,7 +429,7 @@
      ""
     ],
     [
-     "ts2",
+     "1087883",
      "Trip Status change to Traveling",
      "active",
      "Trip Starts",
@@ -465,7 +441,7 @@
      ""
     ],
     [
-     "ts3",
+     "1087881",
      "Trip Status change to Traveled",
      "active",
      "Trip Ends",
@@ -2152,8 +2128,8 @@
    "subject": "Welcome home 🏠 How was your trip?",
    "purpose": "Welcome home with survey",
    "stage": "traveled",
-   "sent": "Matches an email in: FIT | Booked",
-   "matched": true,
+   "sent": "Sent manually",
+   "matched": false,
    "links": "form"
   },
   {
@@ -2368,7 +2344,7 @@
    "subject": "Last call for travel insurance!",
    "purpose": "Last call for travel insurance",
    "stage": "booked",
-   "sent": "Matches an email in: All Trips | Booked; FIT | Booked",
+   "sent": "Matches an email in: All Trips | Booked",
    "matched": true,
    "links": ""
   },
@@ -2655,8 +2631,7 @@
    "mapped": "",
    "used_by": [
     "Email template: 25. WELCOME HOME EMAIL, SEND WELCOME HOME SURVEY",
-    "Email template: 25. Welcome Home Email, Send Welcome Home Survey",
-    "Automation in FIT | Booked: Welcome Home email (survey decision pending)"
+    "Email template: 25. Welcome Home Email, Send Welcome Home Survey"
    ]
   },
   {
