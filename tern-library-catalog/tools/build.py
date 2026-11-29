@@ -2,8 +2,8 @@ import json, re, html
 from data import W, E, F, FORM_USED, FOLDERS
 
 H = html.escape
-STAGES = ["Lead | New Client","Lead | Existing Client","Planning","Booked","Booked","Traveling","Traveled","Cancelled","Archived"]
-SUBS = {4:"At booking & payments",5:"Pre-trip countdown"}
+STAGES = ["Lead | New Client","Lead | Existing Client","Planning","Booked","Prep to Travel (-30 days)","Traveling","Traveled","Cancelled","Archived"]
+SUBS = {}
 NCOL = len(STAGES)
 LEADCOL = {"123130":1,"123986":2}
 
@@ -16,7 +16,7 @@ def auto_stage(w, a):
     if tr == "Trip Status Changes": return {"Planning":3,"Booked":4}.get(ts, 1)
     if tr == "Client Approves Trip": return 3
     if tr in ("Client Authorizes Payments","Payment Due","Final Payment Due"): return 4
-    if tr == "Trip Starts": return 5 if d == "before" else 6
+    if tr == "Trip Starts": return (5 if (days is None or days <= 30) else 4) if d == "before" else 6
     if tr == "Trip Ends": return 9 if (act == "update" and det == "Archived") else 7
     return 4
 
@@ -47,7 +47,7 @@ def trig_text(a):
 
 def task_stage(w, t):
     _, title, days, anchor = t
-    if anchor == "start": return 5
+    if anchor == "start": return 5 if days <= 30 else 4
     if anchor == "end": return 7
     if anchor == "none": return 4
     if w["id"] in LEADCOL: return LEADCOL[w["id"]]
@@ -192,7 +192,7 @@ for w in W:
     lab = f'<a class="lname" href="#w{w["id"]}"><b>{H(w["name"])}</b>{"<span class=sub>Cruise folder</span>" if w["folder"] else ""}<span class="aa{" on" if aa["on"] else ""}">Auto-Apply {"on" if aa["on"] else "off"}</span></a>'
     lanes.append(f'<div class="lane">{lab}' + "".join(f'<div class="cell">{stage_cell(w,i)}</div>' for i in range(1,NCOL+1)) + "</div>")
 
-journey_marks = {1:"Trip created",3:"Client approves",4:"Booked",6:"Trip starts",7:"Trip ends"}
+journey_marks = {1:"Trip created",3:"Client approves",4:"Booked",5:"30 days out",6:"Trip starts",7:"Trip ends"}
 head = '<div class="lane head"><div class="lname hd">Workflow</div>' + "".join(f'<div class="sh{" bk" if i in SUBS else ""}">{s}{"<span class=ss>"+SUBS[i]+"</span>" if i in SUBS else ""}</div>' for i,s in enumerate(STAGES,1)) + "</div>"
 jl = '<div class="lane journey"><div class="lname hd">Key moments</div>' + "".join(f'<div class="jc">{"<span class=dot></span><span class=jl>"+journey_marks[i]+"</span>" if i in journey_marks else ""}</div>' for i in range(1,NCOL+1)) + "</div>"
 rel = '<div class="lane rel"><div class="lname hd">Not tied to a status</div><div class="cell relcell"><span class="rl">No Contact Workflows yet.</span> Birthday, anniversary, passport-expiration and referral emails are in the library and sent by hand. Nothing runs when a trip moves to Cancelled; the cancellation emails are sent by hand.</div></div>'
@@ -220,38 +220,39 @@ def wf_card(w):
 wf_html = "\n".join(wf_card(w) for w in W)
 
 # ---------- email templates: dropdown per Trip Status ----------
-GROUPS = {"lead":"Lead | New Client and Lead | Existing Client","planning":"Planning","booked":"Booked – at booking & payments","pretrip":"Booked – pre-trip countdown","traveling":"Traveling","traveled":"Traveled","cancelled":"Cancelled","rel":"Relationship (any time)","asneeded":"As needed (changes, out of office)"}
+GROUPS = {"lead":"Lead | New Client and Lead | Existing Client","planning":"Planning","booked":"Booked","pretrip":"Pre-trip countdown (Booked and Prep to Travel)","traveling":"Traveling","traveled":"Traveled","cancelled":"Cancelled","rel":"Relationship (any time)","asneeded":"As needed (changes, out of office)"}
 em_html = ""
 for g in GROUPS:
     ts = [t for t in templates if t["stage"]==g]
     if not ts: continue
     ts.sort(key=lambda t: (t["fc"]=="T", t["fc"]=="NX", t["name"]))
     nauto = sum(t["matched"] for t in ts)
-    rows = "".join(f'<tr id="e{t["id"]}"><td class="nm">{H(t["name"])}<div class="sub">{H(t["folder"])}</div></td><td>{H(t["subject"])}</td><td>{H(t["purpose"])}</td><td>{H(t["sent"])}</td></tr>' for t in ts)
-    em_html += f'''<details class="dd"><summary><span class="dt">{H(GROUPS[g])}</span><span class="dc">{len(ts)} template{"s" if len(ts)!=1 else ""}{f" · {nauto} also in a Workflow" if nauto else ""}</span></summary>
-<div class="tw"><table class="et stack"><thead><tr><th>Name</th><th>Subject</th><th>Purpose</th><th>Sent by</th></tr></thead><tbody>{rows}</tbody></table></div></details>\n'''
+    items = "".join(f'''<details class="ci-item" id="e{t["id"]}"><summary><span class="it"><b>{H(t["name"])}</b><span class="sub">{H(t["subject"])}</span></span>{'<span class="badge">In a Workflow</span>' if t["matched"] else ""}</summary>
+<dl class="kv"><dt>Subject</dt><dd>{H(t["subject"])}</dd><dt>Purpose</dt><dd>{H(t["purpose"])}</dd><dt>Folder</dt><dd>{H(t["folder"])}</dd><dt>Sent by</dt><dd>{H(t["sent"])}</dd></dl></details>''' for t in ts)
+    em_html += f'''<div class="grp"><h3 class="sg">{H(GROUPS[g])}<small>{len(ts)} template{"s" if len(ts)!=1 else ""}{f" · {nauto} also in a Workflow" if nauto else ""}</small></h3>{items}</div>\n'''
 
-# ---------- forms: dropdown per folder ----------
-def form_card(f):
-    return f'''<div class="form" id="f{f["id"]}"><h3>{H(f["name"])}</h3><p class="fp"><span class="sub">{H(f["kind"])}{" · saves to the Tern "+H(f["mapped"].lower())+" record" if f["mapped"] else ""}</span></p>
-<div class="fk">Key fields</div><p class="fu">{H(f["fields"])}{f" ({f['nq']} custom questions)" if f["nq"] else ""}</p>
-<div class="fk">Sent from</div>{"<ul>"+"".join("<li>"+H(u)+"</li>" for u in f["used_by"])+"</ul>" if f["used_by"] else "<p class=fu>Not linked from any email or Automation – shared directly or from the trip.</p>"}</div>'''
+# ---------- forms: collapsible per form, grouped by folder ----------
+def form_item(f):
+    sent = "<ul>"+"".join("<li>"+H(u)+"</li>" for u in f["used_by"])+"</ul>" if f["used_by"] else "Not linked from any email or Automation – shared directly or from the trip."
+    saves = f"Saves to the Tern {H(f['mapped'].lower())} record" if f["mapped"] else "Responses stay with the form"
+    return f'''<details class="ci-item" id="f{f["id"]}"><summary><span class="it"><b>{H(f["name"])}</b><span class="sub">{H(f["kind"])}{f" · {f['nq']} custom questions" if f["nq"] else ""}</span></span>{'<span class="badge">Linked from email</span>' if f["used_by"] else ""}</summary>
+<dl class="kv"><dt>Key fields</dt><dd>{H(f["fields"])}</dd><dt>Saves to</dt><dd>{saves}</dd><dt>Sent from</dt><dd>{sent}</dd></dl></details>'''
 fo_html = ""
 for folder in ["Forms (main list)","Revised Forms","Archive"]:
     fs = [f for f in forms if f["folder"]==folder]
     linked = sum(bool(f["used_by"]) for f in fs)
-    fo_html += f'''<details class="dd"><summary><span class="dt">{H(folder)}</span><span class="dc">{len(fs)} forms · {linked} linked from an email</span></summary>
-<div class="forms">{"".join(form_card(f) for f in fs)}</div></details>\n'''
+    fo_html += f'''<div class="grp"><h3 class="sg">{H(folder)}<small>{len(fs)} forms · {linked} linked from an email</small></h3>{"".join(form_item(f) for f in fs)}</div>\n'''
 
 # ---------- good to know ----------
 inactive = [(w,a) for w in W for a in w["autos"] if a[2]=="inactive"]
 unmatched_forms = [f for f in forms if not f["used_by"] and f["folder"]!="Archive"]
 gtk = [
- ("Auto-Apply is on for one Workflow", "Only <b>01c. Fee | Charged</b> applies itself (when the “Fee charged” tag is added). The other ten have an Auto-Apply rule filled in but switched off, so they run only when you apply them to a trip or use Bulk Apply."),
+ ("Auto-Apply is on for two Workflows", "<b>All | Trip Status</b> applies itself when a trip moves to Booked, and <b>01c. Fee | Charged</b> when the “Fee charged” tag is added. The other ten have an Auto-Apply rule filled in but switched off, so they run only when you apply them to a trip or use Bulk Apply."),
  (f"{len(inactive)} Automations are Inactive", "They’re counted in the overview, marked Inactive in the Workflow catalog, and won’t send until switched on for a trip. Several are meant to be edited and activated per trip (the cruise Tasks remind you to do this); a few have notes in their names such as “survey decision pending”."),
  ("Two versions of each cruise Workflow", "PREM/LUX and RIVER cruise Workflows exist both in the Cruise folder (fuller, 14–15 Automations) and in the main list (shorter, 4 Automations), and each pair uses the same Auto-Apply tag. Worth deciding which set is current before switching either on."),
  ("Insurance emails appear in more than one Workflow", "“Let’s talk about travel insurance” is sent at Booked by both <b>Payment Reminders</b> and <b>All Trips | Booked</b>, and “Last call for travel insurance!” sits in <b>FIT | Booked</b> and <b>All Trips | Booked</b>. If both Workflows go on one trip, the client could get it twice."),
  ("Automations carry their own copy of each email", "Tern stores the email text inside each Automation. The “Sent by” column matches library templates to Automations by subject line, so a template edit won’t reach the Workflow until it’s re-added. Most cruise emails live only inside their Workflows."),
+ ("Trip Status updates are set in two places", "<b>All | Trip Status</b> and <b>Payment Reminders</b> both move trips to Traveling and Traveled. If both are on a trip, the second update simply repeats the first, but keeping status changes only in All | Trip Status makes them easier to manage."),
  ("Proposals and Cancelled are manual", "During Planning, Automations send Tern access, the visa reminder and the approval email, but proposal and follow-up emails (#07–#11) are sent by hand. Nothing is set to run when a trip moves to Cancelled."),
  ("Relationship touches are manual", "There are no Contact Workflows yet. Birthday, anniversary, passport-expiration and referral emails exist as templates and could run from Contact Automations (Birthday, Anniversary, Passport expiration)."),
  ("Two template sets side by side", "The <b>Tique</b> folder holds 40 earlier versions of the numbered starter emails; <b>NEW</b> holds the rewritten versions (4 more are in NEW / Archive). The Tique set isn’t used by any Workflow."),
@@ -303,18 +304,18 @@ page = f'''<!DOCTYPE html>
 <p class="lead">Columns are your Trip Statuses. Each row is a Workflow; each cell counts the emails, other Automations and Tasks that run while a trip is in that status, placed by their Trigger and timing. Click a row to see every step in the Workflow catalog.</p>
 <div class="ov-wrap"><div class="ov">{overlay}</div></div>
 <div class="legend"><span class="cnt">✉ Email Automations</span><span class="cnt">⚙ Other Automations (status update, AI Agent, create Task)</span><span class="cnt task">✓ Tasks</span><span class="cnt off">Inactive (included in the counts)</span></div>
-<p class="key">Columns follow the Trip Statuses in this account’s trip settings, in order. Booked is split in two: what happens at booking (payments, insurance, deposit Tasks) and the countdown to departure (items timed before Trip Starts). Traveling and Traveled are set automatically by Payment Reminders; Archived by an Inactive Automation 60 days after the trip. Tasks timed “after Task creation” sit under the status their Workflow is applied at; 01c. Fee | Charged sits under Planning because the fee confirmation kicks off planning.</p>
+<p class="key">Columns follow the Trip Statuses in this account’s trip settings, in order. Booked covers everything from booking until 30 days before departure; <b>All | Trip Status</b> then moves the trip to Prep to Travel (-30 days), then to Traveling on the start date and Traveled on the end date. Items timed before Trip Starts sit under Booked when they’re more than 30 days out and under Prep to Travel when they’re 30 days or less. Tasks timed “after Task creation” sit under the status their Workflow is applied at; 01c. Fee | Charged sits under Planning because the fee confirmation kicks off planning.</p>
 </section>
 
 <section id="workflows"><h2>Workflow catalog</h2><p class="lead">Every Workflow under My Templates with all of its Automations and Tasks, in trip order. The line under each step names the Trip Status it runs in.</p>
 {wf_html}
 </section>
 
-<section id="emails"><h2>Email template catalog</h2><p class="lead">All {C["em"]} templates in Library › Emails, grouped by Trip Status. Open a group to see its templates. “Sent by” shows whether an Automation sends the same email.</p>
+<section id="emails"><h2>Email template catalog</h2><p class="lead">All {C["em"]} templates in Library › Emails, grouped by Trip Status. Click a template to see its purpose, folder and whether an Automation sends the same email.</p>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="emails" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="emails" data-open="0">Close all</button></div>
 {em_html}</section>
 
-<section id="forms"><h2>Forms catalog</h2><p class="lead">All {C["fo"]} forms in Library › Forms, grouped by folder. Open a folder to see its forms.</p>
+<section id="forms"><h2>Forms catalog</h2><p class="lead">All {C["fo"]} forms in Library › Forms, grouped by folder. Click a form to see its key fields and where it’s sent from.</p>
 <div class="dd-tools"><button type="button" class="ddbtn" data-target="forms" data-open="1">Open all</button><button type="button" class="ddbtn" data-target="forms" data-open="0">Close all</button></div>
 {fo_html}</section>
 
